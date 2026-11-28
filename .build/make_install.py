@@ -54,6 +54,10 @@ CHROME_OK = {
     "en": "It installs and opens its settings in Google Chrome; saving from Chrome has not been verified yet.",
 }
 BROWSER = re.compile(r"Google|Edge|Brave|Microsoft|谷歌|微软")
+# Sharing to the app installed on Android. What a phone has shown is that KeepEssence appears in the system share menu. The one
+# image shared that way (a PNG from a web page in Chrome) came back as a link without the image. So no entry says that sharing
+# saves, or names "every app", until a phone record says which app, what was shared and that it was read back.
+SHARE_PROMISE = re.compile(r"选它就能存入|任意应用|每个应用|pick it to save|every app|any app", re.I)
 
 
 def die(problems) -> NoReturn:
@@ -137,6 +141,9 @@ def validate(data):
         for s in it.get("status", []):
             if s not in words["status"]:
                 bad.append(f"{w}: status {s!r} is not one of {sorted(words['status'])} (a status is a key, never a sentence)")
+        labels = [p.get("label") for p in it["parts"]]
+        if "limit_no_workaround" in it.get("status", []) and ("known" not in labels or "workaround" in labels):
+            bad.append(f"{w}: status limit_no_workaround needs a part labelled known and none labelled workaround (with a workaround the status is limit)")
         for i, p in enumerate(it["parts"]):
             if p.get("label") is not None and p["label"] not in words["part"]:
                 bad.append(f"{w}.parts[{i}]: label {p['label']!r} is not one of {sorted(words['part'])}")
@@ -160,6 +167,9 @@ def validate(data):
     for where, lg, s in texts_of(data):
         if DATE.search(s):
             bad.append(f"{where}.{lg}: has a date (no entry carries one): {s[:60]}")
+        m = SHARE_PROMISE.search(s)
+        if m:
+            bad.append(f"{where}.{lg}: says {m.group(0)!r}: no phone record shows that sharing to the installed app saves what was shared, or from which apps")
         if lg == "zh":
             for pat in forb:
                 m = re.search(pat, s)

@@ -11,7 +11,8 @@
       "planned": { "zh": "列入计划，暂无已确认的安装方式或开放日期", "en": "Planned. No confirmed way to install it and no date yet" },
       "none": { "zh": "暂无", "en": "Not offered" },
       "untested": { "zh": "尚未验证", "en": "Not verified yet" },
-      "limit": { "zh": "已知限制（附替代步骤）", "en": "Known limitation (with a workaround)" }
+      "limit": { "zh": "已知限制（附替代步骤）", "en": "Known limitation (with a workaround)" },
+      "limit_no_workaround": { "zh": "已知限制", "en": "Known limitation" }
     },
     "scope": {
       "everyone": { "zh": "普通用户", "en": "Everyone" },
@@ -74,12 +75,19 @@
           "name": { "zh": "安卓：装成应用", "en": "Android: install it as an app" },
           "platform": { "zh": "安卓 · Chrome", "en": "Android · Chrome" },
           "scope": "invited",
-          "status": ["available"],
+          "status": ["available", "limit_no_workaround"],
           "parts": [
             {
               "text": {
-                "zh": "用 Chrome 打开 keepessence.app，在浏览器菜单里选「安装应用」。装好后从主屏幕或应用列表打开。装好后，系统分享菜单里会出现 KeepEssence，选它就能存入。",
-                "en": "Open keepessence.app in Chrome and choose Install app from the browser menu. Open it from your home screen or app list afterwards. Once installed, KeepEssence appears in the system share menu; pick it to save."
+                "zh": "用 Chrome 打开 keepessence.app，在浏览器菜单里选「安装应用」。装好后从主屏幕或应用列表打开。装好后，系统分享菜单里会出现 KeepEssence。",
+                "en": "Open keepessence.app in Chrome and choose Install app from the browser menu. Open it from your home screen or app list afterwards. Once installed, KeepEssence appears in the system share menu."
+              }
+            },
+            {
+              "label": "known",
+              "text": {
+                "zh": "在 Galaxy S23 上，从 Chrome 里的网页分享一张 PNG 图片给 KeepEssence，页面提示已存入，但重新打开这一条，只有一个链接，图片没有存进来。从相册等其他应用分享、其他图片格式和其他机型，还没有验证。",
+                "en": "On a Galaxy S23, sharing a PNG image from a web page in Chrome to KeepEssence showed that it was saved, but the reopened item held only a link; the image itself was not saved. Sharing from other apps such as the photo gallery, other image formats and other phones has not been verified yet."
               }
             }
           ]
