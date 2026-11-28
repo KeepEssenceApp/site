@@ -1,0 +1,291 @@
+{
+  "format": 1,
+  "about": "The one list of the ways to install and use Keep Essence. The two install pages (install/index.html, zh/install/index.html) are made from this file by .build/make_install.py; nothing else in the site or the web app keeps its own copy of an entry. The app's Getting started page links to the install page. Rules: a status is a KEY from words.status, never a sentence of its own; no dates; only public links; an entry with public:false is kept here and is not put on the pages. This file is not served (see .assetsignore).",
+
+  "words": {
+    "status": {
+      "available": { "zh": "可用", "en": "Available" },
+      "download": { "zh": "已发布，可下载", "en": "Released, available to download" },
+      "authorised": { "zh": "仅授权设备，不公开分发", "en": "Authorised devices only, not publicly distributed" },
+      "no_public": { "zh": "暂无公开下载", "en": "No public download yet" },
+      "planned": { "zh": "列入计划，暂无已确认的安装方式或开放日期", "en": "Planned. No confirmed way to install it and no date yet" },
+      "none": { "zh": "暂无", "en": "Not offered" },
+      "untested": { "zh": "尚未验证", "en": "Not verified yet" },
+      "limit": { "zh": "已知限制（附替代步骤）", "en": "Known limitation (with a workaround)" }
+    },
+    "scope": {
+      "everyone": { "zh": "普通用户", "en": "Everyone" },
+      "invited": { "zh": "受邀内测", "en": "Invited beta" },
+      "authorised": { "zh": "仅授权设备", "en": "Authorised devices only" }
+    },
+    "field": {
+      "platform": { "zh": "平台", "en": "Platform" },
+      "scope": { "zh": "开放范围", "en": "Open to" },
+      "status": { "zh": "状态", "en": "Status" }
+    },
+    "part": {
+      "where": { "zh": "渠道", "en": "Where" },
+      "steps": { "zh": "步骤", "en": "Steps" },
+      "open": { "zh": "从哪里打开", "en": "Where to open it" },
+      "known": { "zh": "已知情况", "en": "Known" },
+      "workaround": { "zh": "替代步骤", "en": "Workaround" }
+    }
+  },
+
+  "page": {
+    "title": { "zh": "安装方式｜精华 KeepEssence", "en": "Ways to install | Keep Essence" },
+    "h1": { "zh": "安装方式", "en": "Ways to install" },
+    "description": {
+      "zh": "应用、浏览器扩展和快捷方式：哪一种今天能装，怎么装，装好从哪里打开。内测中，只对受邀邮箱开放。",
+      "en": "Apps, browser extensions and shortcuts: which one you can use today, how to install it and where to open it. In beta, open only to invited emails."
+    },
+    "lead": {
+      "zh": "精华 KeepEssence 现在是内测，用受邀邮箱和验证码登录。下面写清每种方式今天能不能用。还没收到邀请的，可以[申请内测](/zh/#join)。",
+      "en": "Keep Essence is in beta. Sign in with your invited email and a one-time code. Below is what you can use today, way by way. No invitation yet? [Join the beta](/#join)."
+    },
+    "try": {
+      "zh": "现在就试：打开 [keepessence.app](https://keepessence.app)，点「今天」底部「从剪贴板存入」旁的铅笔，把链接或文字贴进去，按「存入」。电脑和手机都一样。",
+      "en": "Try it now: open [keepessence.app](https://keepessence.app), press the pencil next to “Save from clipboard” at the bottom of Today, paste a link or some text and press Save. Same on a computer or a phone."
+    }
+  },
+
+  "groups": [
+    {
+      "id": "apps",
+      "title": { "zh": "应用", "en": "Apps" },
+      "items": [
+        {
+          "id": "web",
+          "name": { "zh": "网页应用", "en": "The web app" },
+          "platform": { "zh": "电脑和手机浏览器", "en": "Browsers on a computer and a phone" },
+          "scope": "invited",
+          "status": ["available"],
+          "parts": [
+            {
+              "text": {
+                "zh": "打开 [keepessence.app](https://keepessence.app)，用受邀邮箱收验证码登录。之后从浏览器打开同一个地址。",
+                "en": "Open [keepessence.app](https://keepessence.app) and sign in with the code sent to your invited email. Come back to the same address in your browser."
+              }
+            }
+          ]
+        },
+        {
+          "id": "android",
+          "name": { "zh": "安卓：装成应用", "en": "Android: install it as an app" },
+          "platform": { "zh": "安卓 · Chrome", "en": "Android · Chrome" },
+          "scope": "invited",
+          "status": ["available"],
+          "parts": [
+            {
+              "text": {
+                "zh": "用 Chrome 打开 keepessence.app，在浏览器菜单里选「安装应用」。装好后从主屏幕或应用列表打开。装好后，系统分享菜单里会出现 KeepEssence，选它就能存入。",
+                "en": "Open keepessence.app in Chrome and choose Install app from the browser menu. Open it from your home screen or app list afterwards. Once installed, KeepEssence appears in the system share menu; pick it to save."
+              }
+            }
+          ]
+        },
+        {
+          "id": "iphone-safari",
+          "name": { "zh": "iPhone：Safari", "en": "iPhone: Safari" },
+          "platform": { "zh": "iPhone · Safari", "en": "iPhone · Safari" },
+          "scope": "invited",
+          "status": ["available"],
+          "parts": [
+            {
+              "text": {
+                "zh": "用 Safari 打开 keepessence.app，用「今天」底部的按钮存入。",
+                "en": "Open keepessence.app in Safari and save with the buttons at the bottom of Today."
+              }
+            }
+          ]
+        },
+        {
+          "id": "iphone-home",
+          "name": { "zh": "iPhone：加到主屏幕", "en": "iPhone: add it to the Home Screen" },
+          "platform": { "zh": "iPhone · Safari", "en": "iPhone · Safari" },
+          "scope": "invited",
+          "status": ["untested"],
+          "parts": [
+            {
+              "text": {
+                "zh": "用 Safari 加到主屏幕这一步还没测过。暂时请直接在 Safari 里用。",
+                "en": "Adding it to the Home Screen from Safari has not been verified yet. For now, use it in Safari."
+              }
+            }
+          ]
+        },
+        {
+          "id": "iphone-app",
+          "name": { "zh": "iPhone App（含分享菜单）", "en": "iPhone app (with the Share menu)" },
+          "platform": { "zh": "iPhone", "en": "iPhone" },
+          "scope": null,
+          "status": ["no_public"],
+          "parts": [
+            {
+              "text": {
+                "zh": "iPhone App 暂不开放安装：测试版（TestFlight）目前暂缓发放。只在装了测试版的团队设备上，从 Safari 分享存入走通过。",
+                "en": "The iPhone app is not open for installation: the TestFlight beta is on hold. Sharing from Safari to save has worked only on team devices with the test build."
+              }
+            }
+          ]
+        },
+        {
+          "id": "apple-silicon-test",
+          "public": false,
+          "name": { "zh": "Apple Silicon Mac 上的 iPhone 兼容测试构建", "en": "iPhone-compatible test build on Apple Silicon Macs" },
+          "platform": { "zh": "macOS（Apple Silicon）", "en": "macOS (Apple Silicon)" },
+          "scope": "authorised",
+          "status": ["authorised"],
+          "parts": [
+            {
+              "text": {
+                "zh": "仅授权设备上的测试构建，不公开分发。没有下载件。",
+                "en": "Test build on authorised devices only, not publicly distributed. There is nothing to download."
+              }
+            }
+          ]
+        },
+        {
+          "id": "mac-menubar",
+          "name": { "zh": "Mac 菜单栏应用", "en": "Mac menu bar app" },
+          "platform": { "zh": "macOS", "en": "macOS" },
+          "scope": null,
+          "status": ["planned"],
+          "parts": []
+        },
+        {
+          "id": "android-native",
+          "name": { "zh": "安卓原生 App", "en": "Native Android app" },
+          "platform": { "zh": "安卓", "en": "Android" },
+          "scope": null,
+          "status": ["none"],
+          "parts": [
+            {
+              "text": {
+                "zh": "暂无安卓原生 App。请[把网页装成应用](#android)。",
+                "en": "There is no native Android app. [Install the web app as an app](#android) instead."
+              }
+            }
+          ]
+        },
+        {
+          "id": "eink",
+          "name": { "zh": "墨水屏", "en": "E-ink devices" },
+          "platform": { "zh": "墨水屏设备", "en": "E-ink devices" },
+          "scope": null,
+          "status": ["none", "untested"],
+          "parts": [
+            {
+              "text": {
+                "zh": "暂无专门的墨水屏版本。在墨水屏设备的浏览器里打开网页还没测过。",
+                "en": "There is no dedicated e-ink version. Opening the web app in an e-ink device's browser has not been verified yet."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extensions",
+      "title": { "zh": "扩展", "en": "Extensions" },
+      "items": [
+        {
+          "id": "extension",
+          "name": { "zh": "浏览器扩展", "en": "Browser extension" },
+          "platform": { "zh": "电脑上 Chromium 内核的浏览器", "en": "Chromium-based browsers on a computer" },
+          "scope": "invited",
+          "status": ["download", "limit"],
+          "artifact": {
+            "href": "https://github.com/KeepEssenceApp/extension/releases/download/v1.2.2/keepessence-extension.zip",
+            "release": "https://github.com/KeepEssenceApp/extension/releases/tag/v1.2.2",
+            "file": "keepessence-extension.zip",
+            "checked_release": "v1.2.2",
+            "manifest_version": "1.0.0",
+            "bytes": 38594,
+            "sha256_prefix": "83a5247df8b9"
+          },
+          "parts": [
+            {
+              "label": "where",
+              "text": {
+                "zh": "GitHub 发布页 [v1.2.2](https://github.com/KeepEssenceApp/extension/releases/tag/v1.2.2) 的 [keepessence-extension.zip](https://github.com/KeepEssenceApp/extension/releases/download/v1.2.2/keepessence-extension.zip)。还没上架任何商店。",
+                "en": "[keepessence-extension.zip](https://github.com/KeepEssenceApp/extension/releases/download/v1.2.2/keepessence-extension.zip) on the GitHub release page for [v1.2.2](https://github.com/KeepEssenceApp/extension/releases/tag/v1.2.2). Not in any store yet."
+              }
+            },
+            {
+              "label": "steps",
+              "text": {
+                "zh": "下载 ZIP 并解压，在浏览器扩展页打开开发者模式，加载解压后的文件夹。然后在 KeepEssence「助手设置 › 设备」里，用扩展显示的短码允许它。",
+                "en": "Download and unzip it, turn on developer mode on your browser's extensions page and load the unpacked folder. Then allow it in KeepEssence under Assistants › Devices with the short code the extension shows."
+              }
+            },
+            {
+              "label": "open",
+              "text": {
+                "zh": "浏览器工具栏上的扩展按钮，点一下就存入当前网页。",
+                "en": "The extension's button in the browser toolbar; one press saves the page you are on."
+              }
+            },
+            {
+              "label": "known",
+              "text": {
+                "zh": "测试中，工具栏按钮存入在 Chromium 内核的浏览器里走通过。Edge、Brave 只在本机自动化测试里走通，还没连接线上服务。能在 Google Chrome 安装并打开设置；在 Chrome 上存入尚未验证。快捷键和右键菜单还没人实际按过。装好后扩展页显示 1.0.0，这是 v1.2.2 这个包的已知情况，不是装错了。",
+                "en": "Saving from the toolbar button has passed in testing in Chromium-based browsers. In Edge and Brave it passed only in local automated tests, not yet against the live service. It installs and opens its settings in Google Chrome; saving from Chrome has not been verified yet. The keyboard shortcut and right-click menu have not been tried by a person. After install the extensions page shows 1.0.0: a known issue with the v1.2.2 package, not a wrong install."
+              }
+            }
+          ]
+        },
+        {
+          "id": "zen",
+          "name": { "zh": "Zen（以及 Firefox）", "en": "Zen (and Firefox)" },
+          "platform": { "zh": "Zen、Firefox", "en": "Zen, Firefox" },
+          "scope": null,
+          "status": ["none", "limit"],
+          "parts": [
+            {
+              "text": {
+                "zh": "暂无可用于 Zen 或 Firefox 的扩展，这一轮不支持。网页可以用：打开 [keepessence.app](https://keepessence.app) 存入。",
+                "en": "There is no extension for Zen or Firefox; they are not supported in this round. The web app works: open [keepessence.app](https://keepessence.app) to save."
+              }
+            },
+            {
+              "label": "known",
+              "text": {
+                "zh": "在 Zen 里点「从剪贴板存入」后，浏览器可能会弹出粘贴确认，并一直等你回应。",
+                "en": "In Zen, after you press “Save from clipboard” the browser may show a paste confirmation and keep waiting for it."
+              }
+            },
+            {
+              "label": "workaround",
+              "text": {
+                "zh": "不用刷新，直接点大按钮旁的铅笔，把内容粘贴进框里，按「存入」。以前遇到过卡在「正在存入…」的，刷新一次页面换上新版本就行，之后每次存入都不用再刷新。",
+                "en": "No need to reload. Press the pencil next to the big button, paste into the box, then press Save. If you were stuck on “Saving…” before, reload the page once to get the new version. You don't need to reload before each save after that."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shortcuts",
+      "title": { "zh": "快捷方式", "en": "Shortcuts" },
+      "items": [
+        {
+          "id": "shortcuts-iphone",
+          "name": { "zh": "iPhone 快捷指令（存入、截屏存入，共两条）", "en": "iPhone Shortcuts (save, and save a screenshot; two in all)" },
+          "platform": { "zh": "iPhone", "en": "iPhone" },
+          "scope": null,
+          "status": ["planned"],
+          "parts": [
+            {
+              "text": {
+                "zh": "现在在 iPhone 上请用 [Safari 打开 keepessence.app](#iphone-safari)。",
+                "en": "On iPhone for now, [open keepessence.app in Safari](#iphone-safari)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

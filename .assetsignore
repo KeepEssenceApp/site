@@ -7,6 +7,7 @@ wrangler.toml
 README.md
 LICENSE
 .build
+install.json
 worker.js
 migrations
 node_modules

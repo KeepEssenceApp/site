@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ways to install | Keep Essence</title>
+  <meta name="description" content="Apps, browser extensions and shortcuts: which one you can use today, how to install it and where to open it. In beta, open only to invited emails.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F9F6F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191817" media="(prefers-color-scheme: dark)">
+
+  <link rel="canonical" href="https://www.keepessence.app/install/">
+  <link rel="alternate" hreflang="en" href="https://www.keepessence.app/install/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.keepessence.app/zh/install/">
+  <link rel="alternate" hreflang="x-default" href="https://www.keepessence.app/install/">
+
+  <link rel="icon" href="../assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/keepessence-favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/keepessence-icon-180.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KeepEssence">
+  <meta property="og:title" content="Ways to install | Keep Essence">
+  <meta property="og:description" content="Apps, browser extensions and shortcuts: which one you can use today, how to install it and where to open it. In beta, open only to invited emails.">
+  <meta property="og:url" content="https://www.keepessence.app/install/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+
+  <style>
+    /* The colours, radii and sizes are the spec's design tokens, copied from the landing page's block (which .build/check.py
+       holds to the spec). The rules before the first blank line are the landing page's own, copied from it by make_install.py. */
+    /* tokens:start */
+    :root {
+      --ke-black: #0B0B0B;
+      --ke-white: #FFFFFF;
+      --ke-paper: #F5F5F3;
+      --ke-gold: #C5A229;
+      --ke-gold-ink: #795600;
+
+      --ke-bg: #F9F6F4;
+      --ke-card: #FFFDFC;
+      --ke-quiet: #EEECEC;
+      --ke-line: #D7D1CF;
+      --ke-text: #252321;
+      --ke-text-2: #45403D;
+      --ke-text-3: #605B59;
+      --ke-danger: #B3261E;
+      --ke-on-solid: #FFFFFF;
+      --ke-solid: #343231;
+
+      --ke-radius-mark: 0;
+      --ke-radius-tag: 8px;
+      --ke-radius: 14px;
+      --ke-radius-card: 20px;
+      --ke-radius-sheet: 28px;
+      --ke-radius-control: 999px;
+      --ke-control-height: 44px;
+
+      --ke-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      --ke-size-display: 32px;
+      --ke-size-title: 26px;
+      --ke-size-subtitle: 20px;
+      --ke-size-item: 17px;
+      --ke-size-body: 15px;
+      --ke-size-secondary: 13px;
+      --ke-size-caption: 12px;
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --ke-size-body: 16px;
+        --ke-size-secondary: 14px;
+        --ke-size-caption: 13px;
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --ke-gold-ink: #F2D27D;
+        --ke-bg: #191817;
+        --ke-card: #292725;
+        --ke-quiet: #383532;
+        --ke-line: #625C57;
+        --ke-text: #F6F3F0;
+        --ke-text-2: #DDD7D2;
+        --ke-text-3: #BDB5AF;
+        --ke-danger: #F2877B;
+        --ke-on-solid: #252321;
+        --ke-solid: #EFEBE7;
+      }
+    }
+    /* tokens:end */
+
+    * { box-sizing: border-box; }
+    html { color-scheme: light dark; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { margin: 0; background: var(--ke-bg); color: var(--ke-text); font: 400 var(--ke-size-body)/1.75 var(--ke-font); overflow-wrap: anywhere; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    a { color: inherit; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    :focus-visible { outline: 2px solid var(--ke-text); outline-offset: 3px; }
+    .wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: 0 20px; }
+    .notice { background: var(--ke-quiet); color: var(--ke-text-2); text-align: center; font-size: var(--ke-size-secondary); padding: 10px 20px; line-height: 1.5; }
+    .top { padding: 18px 0; }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; letter-spacing: .04em; font-size: var(--ke-size-item); }
+    .brand img { display: block; width: 26px; height: auto; }
+    .lang { text-decoration: none; color: var(--ke-text-2); font-size: var(--ke-size-secondary); min-height: var(--ke-control-height); display: inline-flex; align-items: center; padding: 0 4px; }
+    .lang:hover { color: var(--ke-text); text-decoration: underline; }
+    section { padding: 40px 0; }
+    h1 { font-size: var(--ke-size-display); line-height: 1.3; font-weight: 700; }
+    h1 strong { font-weight: 800; }
+    h2 { font-size: var(--ke-size-title); line-height: 1.4; font-weight: 600; margin-bottom: 14px; }
+    .lead { margin-top: 12px; color: var(--ke-text-2); max-width: 36em; }
+    .foot { padding: 28px 0 48px; color: var(--ke-text-3); font-size: var(--ke-size-secondary); }
+    .foot .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .foot a { text-decoration: none; display: inline-flex; align-items: center; min-height: var(--ke-control-height); }
+    .foot a:hover { text-decoration: underline; }
+    .foot strong { color: var(--ke-text); letter-spacing: .04em; }
+
+    .topnav { display: flex; align-items: center; gap: 8px; }
+    .navlink { text-decoration: none; color: var(--ke-text-2); font-size: var(--ke-size-secondary); min-height: var(--ke-control-height); display: inline-flex; align-items: center; padding: 0 4px; }
+    .navlink:hover { color: var(--ke-text); text-decoration: underline; }
+    .navlink[aria-current="page"] { color: var(--ke-text); font-weight: 600; }
+    .foot-links { display: inline-flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .foot a[aria-current="page"] { color: var(--ke-text); font-weight: 600; }
+
+    .intro { padding: 40px 0 8px; }
+    .intro .lead { max-width: 36em; }
+    .try { margin-top: 20px; padding: 14px 16px; max-width: 36em; background: var(--ke-card); border-radius: var(--ke-radius); color: var(--ke-text-2); }
+    .group { padding: 32px 0 8px; }
+    .group:last-of-type { padding-bottom: 56px; }
+    .item { margin-top: 16px; padding: 20px; background: var(--ke-card); border-radius: var(--ke-radius-card); }
+    .item h3 { font-size: var(--ke-size-item); line-height: 1.5; font-weight: 600; }
+    .facts { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 2px 20px; font-size: var(--ke-size-secondary); line-height: 1.6; }
+    .facts div { display: flex; gap: 6px; }
+    .facts dt { color: var(--ke-text-3); flex: none; white-space: nowrap; }
+    .facts dd { margin: 0; color: var(--ke-text-2); }
+    .facts .st dd { color: var(--ke-text); font-weight: 600; }
+    .item p { margin-top: 10px; color: var(--ke-text-2); max-width: 40em; }
+    .item p strong { color: var(--ke-text); font-weight: 600; margin-right: .4em; }
+    .item p a { text-underline-offset: 2px; }
+
+    @media (max-width: 640px) {
+      .intro { padding: 32px 0 8px; }
+      .item { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="notice" role="note">In beta. Open only to invited emails.</div>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Keep Essence">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/keepessence-mark-small-white.svg">
+          <img src="../assets/keepessence-mark-small-black.svg" width="26" height="23" alt="">
+        </picture>
+        <span>Keep Essence</span>
+      </a>
+      <nav class="topnav" aria-label="Site">
+        <a class="navlink" href="/install/" aria-current="page">Install</a>
+        <a class="lang" href="/zh/install/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="wrap">
+        <h1>Ways to install</h1>
+        <p class="lead">Keep Essence is in beta. Sign in with your invited email and a one-time code. Below is what you can use today, way by way. No invitation yet? <a href="/#join">Join the beta</a>.</p>
+        <p class="try">Try it now: open <a href="https://keepessence.app" rel="noopener">keepessence.app</a>, press the pencil next to “Save from clipboard” at the bottom of Today, paste a link or some text and press Save. Same on a computer or a phone.</p>
+      </div>
+    </section>
+
+    <section class="group" id="apps" aria-labelledby="h-apps">
+      <div class="wrap">
+        <h2 id="h-apps">Apps</h2>
+        <article class="item" id="web">
+          <h3>The web app</h3>
+          <dl class="facts">
+            <div class="f-platform"><dt>Platform</dt><dd>Browsers on a computer and a phone</dd></div>
+            <div class="f-scope"><dt>Open to</dt><dd>Invited beta</dd></div>
+            <div class="f-status st"><dt>Status</dt><dd>Available</dd></div>
+          </dl>
+          <p>Open <a href="https://keepessence.app" rel="noopener">keepessence.app</a> and sign in with the code sent to your invited email. Come back to the same address in your browser.</p>
+        </article>
+        <article class="item" id="android">
+          <h3>Android: install it as an app</h3>
+          <dl class="facts">
+            <div class="f-platform"><dt>Platform</dt><dd>Android · Chrome</dd></div>
+            <div class="f-scope"><dt>Open to</dt><dd>Invited beta</dd></div>
+            <div class="f-status st"><dt>Status</dt><dd>Available</dd></div>
+          </dl>
+          <p>Open keepessence.app in Chrome and choose Install app from the browser menu. Open it from your home screen or app list afterwards. Once installed, KeepEssence appears in the system share menu; pick it to save.</p>
+        </article>
+        <article class="item" id="iphone-safari">
+          <h3>iPhone: Safari</h3>
+          <dl class="facts">
+            <div class="f-platform"><dt>Platform</dt><dd>iPhone · Safari</dd></div>
+            <div class="f-scope"><dt>Open to</dt><dd>Invited beta</dd></div>
+            <div class="f-status st"><dt>Status</dt><dd>Available</dd></div>
+          </dl>
+          <p>Open keepessence.app in Safari and save with the buttons at the bottom of Today.</p>
+        </article>
+        <article class="item" id="iphone-home">
+          <h3>iPhone: add it to the Home Screen</h3>
+          <dl class="facts">
+            <div class="f-platform"><dt>Platform</dt><dd>iPhone · Safari</dd></div>
+            <div class="f-scope"><dt>Open to</dt><dd>Invited beta</dd></div>
+            <div class="f-status st"><dt>Status</dt><dd>Not verified yet</dd></div>
+          </dl>
+          <p>Adding it to the Home Screen from Safari has not been verified yet. For now, use it in Safari.</p>
+        </article>
+        <article class="item" id="iphone-app">
+          <h3>iPhone app (with the Share menu)</h3>
+          <dl class="facts">
+            <div class="f-platform"><dt>Platform</dt><dd>iPhone</dd></div>
+            <div class="f-status st"><dt>Status</dt><dd>No public download yet</dd></div>
+          </dl>
+          <p>The iPhone app is not open for installation: the TestFlight beta is on hold. Sharing from Safari to save has worked only on team devices with the test build.</p>
+        </article>
+        <article class="item" id="mac-menubar">
+          <h3>Mac menu bar app</h3>
+          <dl class="facts">
+            <div class="f-platform"><dt>Platform</dt><dd>macOS</dd></div>
+            <div class="f-status st"><dt>Status</dt><dd>Planned. No confirmed way to install it and no date yet</dd></div>
+          </dl>
+        </article>
+        <article class="item" id="android-native">
+          <h3>Native Android app</h3>
+          <dl class="facts">
+            <div class="f-platform"><dt>Platform</dt><dd>Android</dd></div>
+            <div class="f-status st"><dt>Status</dt><dd>Not offered</dd></div>
+          </dl>
+          <p>There is no native Android app. <a href="#android">Install the web app as an app</a> instead.</p>
+        </article>
+        <article class="item" id="eink">
+          <h3>E-ink devices</h3>
+          <dl class="facts">
+            <div class="f-platform"><dt>Platform</dt><dd>E-ink devices</dd></div>
+            <div class="f-status st"><dt>Status</dt><dd>Not offered; Not verified yet</dd></div>
+          </dl>
+          <p>There is no dedicated e-ink version. Opening the web app in an e-ink device's browser has not been verified yet.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="group" id="extensions" aria-labelledby="h-extensions">
+      <div class="wrap">
+        <h2 id="h-extensions">Extensions</h2>
+        <article class="item" id="extension">
+          <h3>Browser extension</h3>
+          <dl class="facts">
+            <div class="f-platform"><dt>Platform</dt><dd>Chromium-based browsers on a computer</dd></div>
+            <div class="f-scope"><dt>Open to</dt><dd>Invited beta</dd></div>
+            <div class="f-status st"><dt>Status</dt><dd>Released, available to download; Known limitation (with a workaround)</dd></div>
+          </dl>
+          <p><strong>Where</strong><a href="https://github.com/KeepEssenceApp/extension/releases/download/v1.2.2/keepessence-extension.zip" rel="noopener">keepessence-extension.zip</a> on the GitHub release page for <a href="https://github.com/KeepEssenceApp/extension/releases/tag/v1.2.2" rel="noopener">v1.2.2</a>. Not in any store yet.</p>
+          <p><strong>Steps</strong>Download and unzip it, turn on developer mode on your browser's extensions page and load the unpacked folder. Then allow it in KeepEssence under Assistants › Devices with the short code the extension shows.</p>
+          <p><strong>Where to open it</strong>The extension's button in the browser toolbar; one press saves the page you are on.</p>
+          <p><strong>Known</strong>Saving from the toolbar button has passed in testing in Chromium-based browsers. In Edge and Brave it passed only in local automated tests, not yet against the live service. It installs and opens its settings in Google Chrome; saving from Chrome has not been verified yet. The keyboard shortcut and right-click menu have not been tried by a person. After install the extensions page shows 1.0.0: a known issue with the v1.2.2 package, not a wrong install.</p>
+        </article>
+        <article class="item" id="zen">
+          <h3>Zen (and Firefox)</h3>
+          <dl class="facts">
+            <div class="f-platform"><dt>Platform</dt><dd>Zen, Firefox</dd></div>
+            <div class="f-status st"><dt>Status</dt><dd>Not offered; Known limitation (with a workaround)</dd></div>
+          </dl>
+          <p>There is no extension for Zen or Firefox; they are not supported in this round. The web app works: open <a href="https://keepessence.app" rel="noopener">keepessence.app</a> to save.</p>
+          <p><strong>Known</strong>In Zen, after you press “Save from clipboard” the browser may show a paste confirmation and keep waiting for it.</p>
+          <p><strong>Workaround</strong>No need to reload. Press the pencil next to the big button, paste into the box, then press Save. If you were stuck on “Saving…” before, reload the page once to get the new version. You don't need to reload before each save after that.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="group" id="shortcuts" aria-labelledby="h-shortcuts">
+      <div class="wrap">
+        <h2 id="h-shortcuts">Shortcuts</h2>
+        <article class="item" id="shortcuts-iphone">
+          <h3>iPhone Shortcuts (save, and save a screenshot; two in all)</h3>
+          <dl class="facts">
+            <div class="f-platform"><dt>Platform</dt><dd>iPhone</dd></div>
+            <div class="f-status st"><dt>Status</dt><dd>Planned. No confirmed way to install it and no date yet</dd></div>
+          </dl>
+          <p>On iPhone for now, <a href="#iphone-safari">open keepessence.app in Safari</a>.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span><strong>Keep Essence</strong> · Save a lot, keep only the essence</span>
+      <span class="foot-links">
+        <a href="/install/" aria-current="page">Install</a>
+        <a href="/#join">Join the beta</a>
+        <a href="/zh/install/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
