@@ -42,6 +42,9 @@ R = [
  ('<span>精华</span>', '<span>Keep Essence</span>'),
  ('<a class="lang" href="/" hreflang="en" lang="en">EN</a>', '<a class="lang" href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>'),
  ('<a href="/" hreflang="en" lang="en">EN</a>', '<a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>'),
+ ('<nav class="topnav" aria-label="站点导航">', '<nav class="topnav" aria-label="Site">'),
+ ('<a class="navlink" href="/zh/install/">安装</a>', '<a class="navlink" href="/install/">Install</a>'),
+ ('<a href="/zh/install/">安装</a>', '<a href="/install/">Install</a>'),
  ('<span><strong>精华</strong> · 存得下很多，只留精华</span>', '<span><strong>Keep Essence</strong> · Save a lot, keep only the essence</span>'),
  # style: the hero phrase stays together when it fits and wraps inside itself when it does not. In Chinese the phrase is
  # a few characters wide and `nowrap` is enough; "Keep only the essence." is 345px at the display size, wider than the

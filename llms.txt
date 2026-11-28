@@ -5,6 +5,8 @@
 ## Canonical URLs
 - English homepage: https://www.keepessence.app/
 - Chinese homepage: https://www.keepessence.app/zh/
+- Ways to install, English: https://www.keepessence.app/install/
+- Ways to install, Chinese: https://www.keepessence.app/zh/install/
 - Remote MCP endpoint: https://keepessence.app/mcp
 
 ## What KeepEssence Is

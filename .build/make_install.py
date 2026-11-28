@@ -540,14 +540,14 @@ def online(data):
 def main():
     data, pages = build()
     if "--check" in sys.argv or "--online" in sys.argv:
-        bad = check_pages(data, pages)
+        bad = check_pages(data, pages) + entry_points(data)
         if "--online" in sys.argv:
             bad += online(data)
         if bad:
             die(bad)
         public = sum(1 for g in data["groups"] for i in g["items"] if i.get("public", True))
         total = sum(len(g["items"]) for g in data["groups"])
-        print(f"ok: {public} of {total} entries on the pages (the rest are not public); pages are what make_install.py makes"
+        print(f"ok: {public} of {total} entries on the pages (the rest are not public); pages are what make_install.py makes; entry points lead here"
               + ("; links answer; the download is the ZIP install.json describes" if "--online" in sys.argv else ""))
         return
     for lg, p in PAGES.items():
