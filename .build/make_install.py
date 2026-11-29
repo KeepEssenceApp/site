@@ -54,10 +54,17 @@ CHROME_OK = {
     "en": "It installs and opens its settings in Google Chrome; saving from Chrome has not been verified yet.",
 }
 BROWSER = re.compile(r"Google|Edge|Brave|Microsoft|谷歌|微软")
-# Sharing to the app installed on Android. What a phone has shown is that KeepEssence appears in the system share menu. The one
-# image shared that way (a PNG from a web page in Chrome) came back as a link without the image. So no entry says that sharing
+# Sharing to the app installed on Android. What a phone has shown is that KeepEssence appears in the system share menu. For the one
+# image shared that way (a PNG from a web page in Chrome), the item reopened afterwards held only a link and the image could not be
+# opened from it; whether the image was also saved as a separate item is still being checked. So no entry says that sharing
 # saves, or names "every app", until a phone record says which app, what was shared and that it was read back.
 SHARE_PROMISE = re.compile(r"选它就能存入|任意应用|每个应用|pick it to save|every app|any app", re.I)
+# The other side of the same evidence: that run read back one item only, the one reopened after sharing. It does not show that the
+# image was not saved, that it was lost, or that only one item was saved. So install.json and the two pages do not say how the share
+# ended. When the check of that share has a result and the sentence is rewritten to say what was found, change this rule in the
+# same commit as the sentence.
+SHARE_OUTCOME = re.compile(r"没有存进来|没存进来|图片丢了|只存了一条|was not saved|image was lost|only one item", re.I)
+SHARE_OUTCOME_WHY = "the one phone run read back only the item reopened after sharing; it does not show how the share ended"
 
 
 def die(problems) -> NoReturn:
@@ -182,6 +189,10 @@ def validate(data):
                 bad.append(f"{where}.{lg}: the anchor {href} has no entry")
         if re.search(r"https?://(?!keepessence\.app|github\.com/KeepEssenceApp/extension/releases/)[^\s)\]]+", s):
             bad.append(f"{where}.{lg}: a bare link outside the allowed ones")
+    # how that one share ended: nowhere in the file, the entries that are not public and the word table included
+    for n, line in enumerate(read(DATA).split("\n"), 1):
+        for m in SHARE_OUTCOME.finditer(line):
+            bad.append(f"{DATA} line {n}: says {m.group(0)!r}: {SHARE_OUTCOME_WHY}")
     # Chrome, Edge, Brave: said once, in the extension's entry, and Chrome only in the approved sentence
     for g in data["groups"]:
         for it in g["items"]:
@@ -472,6 +483,12 @@ def check_pages(data, pages):
             bad.append(f"{p} is not what .build/make_install.py makes from {DATA} and the landing page: run python3 .build/make_install.py")
     if skeleton(pages["zh"]) != skeleton(pages["en"]):
         bad.append("the two pages differ in structure")
+    # how that one share ended: on neither page as it is on disk (what a reader gets: tags out, spaces folded)
+    for lg, p in PAGES.items():
+        if os.path.exists(p):
+            seen = " ".join(html.unescape(re.sub(r"<[^>]+>", "", read(p))).split())
+            for m in SHARE_OUTCOME.finditer(seen):
+                bad.append(f"{p}: says {m.group(0)!r}: {SHARE_OUTCOME_WHY}")
     # an entry that is not public is on neither page
     for g in data["groups"]:
         for it in g["items"]:
