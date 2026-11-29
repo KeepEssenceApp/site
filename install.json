@@ -86,8 +86,8 @@
             {
               "label": "known",
               "text": {
-                "zh": "在 Galaxy S23 上，从 Chrome 里的网页分享一张 PNG 图片给 KeepEssence，页面提示已存入，但重新打开这一条，只有一个链接，图片没有存进来。从相册等其他应用分享、其他图片格式和其他机型，还没有验证。",
-                "en": "On a Galaxy S23, sharing a PNG image from a web page in Chrome to KeepEssence showed that it was saved, but the reopened item held only a link; the image itself was not saved. Sharing from other apps such as the photo gallery, other image formats and other phones has not been verified yet."
+                "zh": "在 Galaxy S23 上，从 Chrome 里的网页分享一张 PNG 图片给 KeepEssence，页面提示已存入；但重新打开的那一条只有链接，无法从这一条打开图片。图片有没有另外存成一条，还在核实。从相册等其他应用分享、其他图片格式和其他机型，还没有验证。",
+                "en": "On a Galaxy S23, sharing a PNG image from a web page in Chrome to KeepEssence showed that it was saved, but the item reopened afterwards held only a link, and the image could not be opened from it. Whether the image was also saved as a separate item is still being checked. Sharing from other apps such as the photo gallery, other image formats and other phones has not been verified yet."
               }
             }
           ]
