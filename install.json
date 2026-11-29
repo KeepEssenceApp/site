@@ -75,7 +75,7 @@
           "name": { "zh": "安卓：装成应用", "en": "Android: install it as an app" },
           "platform": { "zh": "安卓 · Chrome", "en": "Android · Chrome" },
           "scope": "invited",
-          "status": ["available", "limit_no_workaround"],
+          "status": ["available", "limit"],
           "parts": [
             {
               "text": {
@@ -86,8 +86,15 @@
             {
               "label": "known",
               "text": {
-                "zh": "在 Galaxy S23 上，从 Chrome 里的网页分享一张 PNG 图片给 KeepEssence，页面提示已存入；但重新打开的那一条只有链接，无法从这一条打开图片。图片有没有另外存成一条，还在核实。从相册等其他应用分享、其他图片格式和其他机型，还没有验证。",
-                "en": "On a Galaxy S23, sharing a PNG image from a web page in Chrome to KeepEssence showed that it was saved, but the item reopened afterwards held only a link, and the image could not be opened from it. Whether the image was also saved as a separate item is still being checked. Sharing from other apps such as the photo gallery, other image formats and other phones has not been verified yet."
+                "zh": "在 Galaxy S23 上，从 Chrome 里的网页分享一张 PNG 图片给 KeepEssence，页面提示已存入；但重新打开的那一条只有链接，无法从这一条打开图片。",
+                "en": "On a Galaxy S23, sharing a PNG image from a web page in Chrome to KeepEssence showed that it was saved, but the item reopened afterwards held only a link, and the image could not be opened from it."
+              }
+            },
+            {
+              "label": "workaround",
+              "text": {
+                "zh": "在同一台手机上，这两种做法测试中能存入图片，重新打开能看到：从 Samsung Gallery（三星自带的相册应用）分享给 KeepEssence；或在 Chrome 中长按并复制图片，再在 KeepEssence「今天」底部点「从剪贴板存入」。其他相册应用、其他浏览器、其他图片格式和其他机型，还没有验证。",
+                "en": "On the same phone, two other ways saved the image in testing, and it opened when the item was reopened: sharing from Samsung Gallery (Samsung's own photo app) to KeepEssence, or long-pressing the image in Chrome, choosing Copy image, then pressing \"Save from clipboard\" at the bottom of Today in KeepEssence. Other photo apps, other browsers, other image formats and other phones have not been verified yet."
               }
             }
           ]

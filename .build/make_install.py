@@ -54,17 +54,23 @@ CHROME_OK = {
     "en": "It installs and opens its settings in Google Chrome; saving from Chrome has not been verified yet.",
 }
 BROWSER = re.compile(r"Google|Edge|Brave|Microsoft|谷歌|微软")
-# Sharing to the app installed on Android. What a phone has shown is that KeepEssence appears in the system share menu. For the one
-# image shared that way (a PNG from a web page in Chrome), the item reopened afterwards held only a link and the image could not be
-# opened from it; whether the image was also saved as a separate item is still being checked. So no entry says that sharing
-# saves, or names "every app", until a phone record says which app, what was shared and that it was read back.
+# Sharing to the app installed on Android. What a phone has shown (one Galaxy S23, one PNG image, each way once): KeepEssence
+# appears in the system share menu. Shared from a web page in Chrome, the page said it was saved, but the item reopened afterwards
+# held only a link and the image could not be opened from it. Shared from Samsung Gallery, and copied in Chrome (Copy image) then
+# saved with "Save from clipboard" in the installed app, the image was saved and opened again after a reload. Other photo apps,
+# other browsers, other image formats and other phones have not been tried. So the Android entry may say these things, naming the
+# phone and the app. No entry says that picking KeepEssence in the share menu saves whatever is shared, or names "every app".
 SHARE_PROMISE = re.compile(r"选它就能存入|任意应用|每个应用|pick it to save|every app|any app", re.I)
-# The other side of the same evidence: that run read back one item only, the one reopened after sharing. It does not show that the
-# image was not saved, that it was lost, or that only one item was saved. So install.json and the two pages do not say how the share
-# ended. When the check of that share has a result and the sentence is rewritten to say what was found, change this rule in the
-# same commit as the sentence.
-SHARE_OUTCOME = re.compile(r"没有存进来|没存进来|图片丢了|只存了一条|was not saved|image was lost|only one item", re.I)
-SHARE_OUTCOME_WHY = "the one phone run read back only the item reopened after sharing; it does not show how the share ended"
+SHARE_PROMISE_WHY = ("the phone records are one phone and two ways that saved an image; none shows that picking KeepEssence in "
+                     "the share menu saves whatever is shared, or that it works from every app")
+# The other side of the same evidence. The entry describes the share from a Chrome page by the item that was reopened after it: a
+# link, with no image to open. It does not go further and say that the image was not saved, that it was lost, or that only one
+# item was saved. The earlier sentence, that whether the image was also saved as a separate item is still being checked, is out of
+# date: that check is finished. None of these is in install.json or on the two pages. When the sentence about this share is
+# rewritten to say something else, change this rule in the same commit as the sentence.
+SHARE_OUTCOME = re.compile(r"没有存进来|没存进来|图片丢了|只存了一条|另外存成一条|was not saved|image was lost|only one item|as a separate item", re.I)
+SHARE_OUTCOME_WHY = ("the entry says what the item reopened after that share held (a link, no image to open), not how the whole "
+                     "share ended, and the check of it is no longer open")
 
 
 def die(problems) -> NoReturn:
@@ -176,7 +182,7 @@ def validate(data):
             bad.append(f"{where}.{lg}: has a date (no entry carries one): {s[:60]}")
         m = SHARE_PROMISE.search(s)
         if m:
-            bad.append(f"{where}.{lg}: says {m.group(0)!r}: no phone record shows that sharing to the installed app saves what was shared, or from which apps")
+            bad.append(f"{where}.{lg}: says {m.group(0)!r}: {SHARE_PROMISE_WHY}")
         if lg == "zh":
             for pat in forb:
                 m = re.search(pat, s)
