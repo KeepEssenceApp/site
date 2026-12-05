@@ -332,8 +332,8 @@
             {
               "label": "update",
               "text": {
-                "zh": "新版本发布在本页，链接上写着版本号，现在是 r7.4。下载后再添加一次，iPhone 问是否替换原来那条时选替换；不用重新授权。",
-                "en": "New versions are published on this page, and the link names the version; it is r7.4 now. Download it and add it again, and choose Replace when the iPhone asks about the existing one. You do not need to approve it again."
+                "zh": "新版本发布在本页，链接上写着版本号，现在是 r7.4。下载后再添加一次，iPhone 问是否替换原来那条时选替换；不用重新授权。以前装过旧版、这次 iPhone 没有问是否替换的，分享菜单里会有两条。名字后面多出一截的那条是旧的：在「快捷指令」里长按它，选「删除」。",
+                "en": "New versions are published on this page, and the link names the version; it is r7.4 now. Download it and add it again, and choose Replace when the iPhone asks about the existing one. You do not need to approve it again. If you installed an older version before and the iPhone did not ask about replacing it this time, the Share menu shows two. The one with something extra after its name is the old one: in Shortcuts, touch and hold it and choose Delete."
               }
             }
           ]
