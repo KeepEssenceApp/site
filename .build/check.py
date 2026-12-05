@@ -9,7 +9,7 @@ What it checks, and why:
   3. gold        gold is only on the "worth a deep dive" verdict (dot and word) and the calendar's gold dot
   4. one button  every button outside the confirmation window has the same label (the one main button)
   5. examples    every example card carries the badge; the three cards are there
-  6. parity      the English page has the same structure as the Chinese one, and is what make_en.py makes
+  6. parity      the English page has the same structure as the Chinese one (but for the headline's break point), and is what make_en.py makes
   6b. form       the English form offers every value the Worker accepts (so nobody who could sign up before cannot now),
                  the Chinese form only values the Worker accepts; the two forms differ in the three English-only sources
                  and nowhere else; the English headline phrase is not `nowrap` (it overflowed a 360px screen)
@@ -229,8 +229,19 @@ EN_ONLY_SOURCES = ["substack", "linkedin", "medium"]
 ONLY_EN_LABEL = re.compile(r'[ \t]*<label class="popt"><input type="checkbox" name="content_sources" value="(?:%s)">[^<]*</label>\n' % "|".join(EN_ONLY_SOURCES))
 
 
+# The Chinese headline keeps each of its two phrases whole and lets the line break only between them:
+#     <h1><span class="nb">…</span><wbr><span class="nb">…</span></h1>
+# As plain text the first phrase broke after its fourth character (「存得下很／多，只留精华。」) from 320 to 390px in Chromium and
+# Firefox. The English headline wraps inside its second phrase instead (`.nb` in make_en.py), so it has no first span and no
+# <wbr>. That is the one difference in structure the two pages may have: it is taken out before the comparison, and the
+# Chinese headline is held to this form below (group "form").
+ZH_HEADLINE_LEAD = re.compile(r'(<h1>)<span class="nb">([^<]*)</span><wbr>(?=<span class="nb">)')
+ZH_HEADLINE = re.compile(r'<h1><span class="nb">[^<]+</span><wbr><span class="nb">(?:(?!</h1>).)+</span></h1>')
+
+
 def skeleton(page):
     page = ONLY_EN_LABEL.sub("", page)
+    page = ZH_HEADLINE_LEAD.sub(r"\1\2", page, count=1)
     body = page[page.index("<body"):]
     body = re.sub(r"<script.*?</script>", "<script/>", body, flags=re.S)
     out = []
@@ -294,6 +305,12 @@ for k, page in text.items():
     rule = re.search(r"\.nb\s*\{([^}]*)\}", page)
     if rule and "nowrap" in rule.group(1):
         fail("form", "the English `.nb` rule is `nowrap`: \"Keep only the essence.\" is 345px and the page scrolls sideways under 375px")
+# the Chinese headline: two whole phrases, the break only between them (see ZH_HEADLINE_LEAD)
+zh_nb = re.search(r"\.nb\s*\{([^}]*)\}", text["zh"])
+if not ZH_HEADLINE.search(text["zh"]) or not (zh_nb and "nowrap" in zh_nb.group(1)):
+    fail("form", "the Chinese headline is not two whole phrases with the break between them "
+                 "(`<h1><span class=\"nb\">…</span><wbr><span class=\"nb\">…</span></h1>`, `.nb` nowrap): "
+                 "the first phrase breaks inside itself from 320 to 390px")
 
 # ---------------------------------------------------------------- 7. links
 for k, page in text.items():

@@ -48,8 +48,11 @@ R = [
  # text column of a screen under 375px, so with `nowrap` the page scrolled sideways at 320, 340 and 360 (QA, site#3).
  ('    .nb { white-space: nowrap; }',
   '    .nb { display: inline-block; }'),
- # hero
- ('<h1>存得下很多，<span class="nb">只留<strong>精华</strong>。</span></h1>', '<h1>Save a lot. <span class="nb">Keep only the <strong>essence</strong>.</span></h1>'),
+ # hero. The Chinese headline is two phrases that each stay whole, and the line may break only between them (the <wbr>):
+ # with the first phrase as plain text, Chromium and Firefox broke it as 「存得下很／多，只留精华。」 from 320 to 390px.
+ # The English headline is as it was: it wraps inside its second phrase (the `.nb` rule above), so it has no first span
+ # and no <wbr>. check.py allows this one difference in structure and nothing else.
+ ('<h1><span class="nb">存得下很多，</span><wbr><span class="nb">只留<strong>精华</strong>。</span></h1>', '<h1>Save a lot. <span class="nb">Keep only the <strong>essence</strong>.</span></h1>'),
  ('<p class="claim">先帮我看清，再由我决定。</p>', '<p class="claim">Help me see clearly first, then I decide.</p>'),
  ('你随手存进来的文章，助手先读一遍，告诉你它讲了什么、值不值得花时间。留不留，你说了算。',
   'An assistant reads what you save first and tells you what it says and whether it is worth your time. Whether to keep it is up to you.'),
