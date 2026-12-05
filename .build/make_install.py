@@ -5,7 +5,9 @@ Run from the site root:
     python3 .build/make_install.py --check     fails when a page was edited by hand, when install.json breaks one of its rules,
                                                or when an entry point (header, footer, llms.txt, sitemap.xml) does not lead to the pages
     python3 .build/make_install.py --online    also fetches every public link: the pages must answer, and the extension's download
-                                               must be a real ZIP of the size, hash and manifest version install.json says
+                                               must be a real ZIP of the size, hash and manifest version install.json says;
+                                               after a deploy, the shortcut files and ios/latest.json must come back as the
+                                               recorded bytes with the headers _headers gives them
 
 Nothing else in the site or in the web app keeps its own copy of an entry. The web app's "Getting started" page links here.
 The styles come from the landing page (zh/index.html), the design tokens block included, so the pages cannot drift from it:
@@ -50,6 +52,14 @@ LINK_OK = [
 ]
 # What a phone asks to learn which shortcut revision is current (made by this script from install.json, served).
 LATEST = "ios/latest.json"
+# The response headers Cloudflare adds to static files (the file _headers; read at deploy, not served). A shortcut answered
+# as text is shown on an iPhone as a page of characters; the app's install page, on another origin, may read LATEST.
+HEADERS = "_headers"
+APP_ORIGIN = "https://keepessence.app"
+HEADER_RULES = {
+    "/ios/*.shortcut": ("content-type", "application/octet-stream"),
+    "/" + LATEST: ("access-control-allow-origin", APP_ORIGIN),
+}
 DATE = re.compile(r"\d{4}\s*[-/.年]\s*\d{1,2}\s*[-/.月]|\d{1,2}\s*月\s*\d{1,2}\s*日|20\d\d\b|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2}\b", re.I)
 LINK_MD = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 # The sentences about Chrome that were approved, one per language. "Google Chrome" and "Edge"/"Brave" are named only in the
@@ -488,6 +498,33 @@ def latest_json(data):
 
 
 # ---------------------------------------------------------------- --check
+def header_rules(text):
+    """The rules of a _headers file: {path pattern: {header name in lower case: value}}."""
+    rules, path = {}, None
+    for line in text.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if not line[0].isspace():
+            path = line.strip()
+            rules.setdefault(path, {})
+        elif path and ":" in line:
+            name, value = line.split(":", 1)
+            rules[path][name.strip().lower()] = value.strip()
+    return rules
+
+
+def check_headers(data):
+    if not any(it.get("shortcut") and it.get("public", True) for g in data["groups"] for it in g["items"]):
+        return []
+    if not os.path.exists(HEADERS):
+        return [f"{HEADERS} does not exist: the shortcut files and {LATEST} would be answered without the headers they need"]
+    rules, bad = header_rules(read(HEADERS)), []
+    for path, (name, value) in HEADER_RULES.items():
+        if rules.get(path, {}).get(name) != value:
+            bad.append(f"{HEADERS}: {path} must carry {name}: {value}")
+    return bad
+
+
 def skeleton(page):
     body = page[page.index("<body"):]
     out = []
@@ -577,6 +614,13 @@ def fetch(url, limit=None):
         return r.status, r.headers.get("content-type", ""), (r.read(limit) if limit else r.read())
 
 
+def fetch_as_app(url):
+    """As the app's page asks: from its origin. Returns status, the response headers, the body."""
+    req = urllib.request.Request(url, headers={"User-Agent": "site-install-check/1", "Origin": APP_ORIGIN})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        return r.status, r.headers, r.read()
+
+
 def online(data):
     bad, seen = [], set()
     for _where, _lg, s in texts_of(data):
@@ -605,6 +649,22 @@ def online(data):
                     bad.append(f"{url}: not the file install.json records (a page of text instead of the shortcut?)")
                 if ctype.split(";")[0].strip().startswith("text/"):
                     bad.append(f"{url}: answered as {ctype}; an iPhone shows that as text instead of importing it")
+                elif ctype.split(";")[0].strip() != HEADER_RULES["/ios/*.shortcut"][1]:
+                    bad.append(f"{url}: answered as {ctype or 'no content-type'}, {HEADERS} says {HEADER_RULES['/ios/*.shortcut'][1]} (was {HEADERS} deployed?)")
+            if it.get("shortcut") and it.get("public", True) and LATEST not in seen:
+                seen.add(LATEST)
+                url = "https://www.keepessence.app/" + LATEST
+                try:
+                    status, headers, body = fetch_as_app(url)
+                except Exception as e:  # noqa: BLE001
+                    bad.append(f"{url}: {e}")
+                else:
+                    allow = headers.get("access-control-allow-origin", "")
+                    print(f"  {url}: {status}, {len(body)} bytes, {headers.get('content-type', '')}, access-control-allow-origin: {allow or 'none'}")
+                    if body.decode("utf-8", "replace") != read(LATEST):
+                        bad.append(f"{url}: not the {LATEST} of this tree")
+                    if allow != APP_ORIGIN:
+                        bad.append(f"{url}: access-control-allow-origin is {allow or 'missing'}, {HEADERS} says {APP_ORIGIN}; the app's install page cannot read it")
             a = it.get("artifact")
             if not a:
                 continue
@@ -634,7 +694,7 @@ def online(data):
 def main():
     data, pages = build()
     if "--check" in sys.argv or "--online" in sys.argv:
-        bad = check_pages(data, pages) + entry_points(data)
+        bad = check_pages(data, pages) + entry_points(data) + check_headers(data)
         if "--online" in sys.argv:
             bad += online(data)
         if bad:

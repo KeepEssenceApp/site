@@ -1,0 +1,10 @@
+# Response headers for the static files. Cloudflare reads this file when the site is deployed; it is not served.
+
+# The signed iPhone shortcuts are files to download. Answered as text, an iPhone shows a page of characters
+# instead of offering to add the shortcut.
+/ios/*.shortcut
+  Content-Type: application/octet-stream
+
+# The app's own install page (https://keepessence.app/install) reads which revision is current.
+/ios/latest.json
+  Access-Control-Allow-Origin: https://keepessence.app
