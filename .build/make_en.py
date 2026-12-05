@@ -42,6 +42,9 @@ R = [
  ('<span>精华</span>', '<span>Keep Essence</span>'),
  ('<a class="lang" href="/" hreflang="en" lang="en">EN</a>', '<a class="lang" href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>'),
  ('<a href="/" hreflang="en" lang="en">EN</a>', '<a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>'),
+ ('<nav class="topnav" aria-label="站点导航">', '<nav class="topnav" aria-label="Site">'),
+ ('<a class="navlink" href="/zh/install/">安装</a>', '<a class="navlink" href="/install/">Install</a>'),
+ ('<a href="/zh/install/">安装</a>', '<a href="/install/">Install</a>'),
  ('<span><strong>精华</strong> · 存得下很多，只留精华</span>', '<span><strong>Keep Essence</strong> · Save a lot, keep only the essence</span>'),
  # style: the hero phrase stays together when it fits and wraps inside itself when it does not. In Chinese the phrase is
  # a few characters wide and `nowrap` is enough; "Keep only the essence." is 345px at the display size, wider than the
@@ -108,8 +111,8 @@ R = [
  ('<h3>可以</h3>', '<h3>Yes</h3>'),
  ('<h3>还没有</h3>', '<h3>Not yet</h3>'),
  ('<li>网页：电脑和手机的浏览器都能打开</li>', '<li>The web app: it opens in the browser on a computer and on a phone</li>'),
- ('<li>浏览器扩展：Chromium 内核的浏览器，需手动安装，还没上架商店，安装步骤随邀请发</li>',
-  '<li>Browser extension: Chromium-based browsers, installed by hand, not in any store yet; the steps come with your invitation</li>'),
+ ('<li>浏览器扩展：Chromium 内核的浏览器，需手动安装，还没上架商店，安装步骤见<a href="/zh/install/">安装方式</a>；登录仍需受邀邮箱</li>',
+  '<li>Browser extension: Chromium-based browsers, installed by hand, not in any store yet; the steps are on the <a href="/install/">Ways to install</a> page, and signing in still needs an invited email</li>'),
  ('<li>内置助手出解读和每日摘要</li>', '<li>The built-in assistant writes the analyses and the daily digest</li>'),
  ('<li>笔记</li>', '<li>Notes</li>'),
  ('<li>用 MCP 接入你自己的助手</li>', '<li>Connect your own assistant over MCP</li>'),

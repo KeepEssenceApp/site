@@ -160,6 +160,10 @@
     .brand img { display: block; width: 26px; height: auto; }
     .lang { text-decoration: none; color: var(--ke-text-2); font-size: var(--ke-size-secondary); min-height: var(--ke-control-height); display: inline-flex; align-items: center; padding: 0 4px; }
     .lang:hover { color: var(--ke-text); text-decoration: underline; }
+    .topnav { display: flex; align-items: center; gap: 8px; }
+    .navlink { text-decoration: none; color: var(--ke-text-2); font-size: var(--ke-size-secondary); min-height: var(--ke-control-height); display: inline-flex; align-items: center; padding: 0 4px; }
+    .navlink:hover { color: var(--ke-text); text-decoration: underline; }
+    .foot-links { display: inline-flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 
     section { padding: 40px 0; }
     .hero { padding: 56px 0 40px; }
@@ -278,7 +282,10 @@
         </picture>
         <span>Keep Essence</span>
       </a>
-      <a class="lang" href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+      <nav class="topnav" aria-label="Site">
+        <a class="navlink" href="/install/">Install</a>
+        <a class="lang" href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+      </nav>
     </div>
   </header>
 
@@ -381,7 +388,7 @@
             <h3>Yes</h3>
             <ul>
               <li>The web app: it opens in the browser on a computer and on a phone</li>
-              <li>Browser extension: Chromium-based browsers, installed by hand, not in any store yet; the steps come with your invitation</li>
+              <li>Browser extension: Chromium-based browsers, installed by hand, not in any store yet; the steps are on the <a href="/install/">Ways to install</a> page, and signing in still needs an invited email</li>
               <li>The built-in assistant writes the analyses and the daily digest</li>
               <li>Notes</li>
               <li>Connect your own assistant over MCP</li>
@@ -496,7 +503,10 @@
   <footer class="foot">
     <div class="wrap">
       <span><strong>Keep Essence</strong> · Save a lot, keep only the essence</span>
-      <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+      <span class="foot-links">
+        <a href="/install/">Install</a>
+        <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+      </span>
     </div>
   </footer>
 

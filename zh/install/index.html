@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>安装方式｜精华 KeepEssence</title>
+  <meta name="description" content="应用、浏览器扩展和快捷方式：哪一种今天能装，怎么装，装好从哪里打开。内测中，只对受邀邮箱开放。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F9F6F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191817" media="(prefers-color-scheme: dark)">
+
+  <link rel="canonical" href="https://www.keepessence.app/zh/install/">
+  <link rel="alternate" hreflang="en" href="https://www.keepessence.app/install/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.keepessence.app/zh/install/">
+  <link rel="alternate" hreflang="x-default" href="https://www.keepessence.app/install/">
+
+  <link rel="icon" href="../../assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/keepessence-favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/keepessence-icon-180.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KeepEssence">
+  <meta property="og:title" content="安装方式｜精华 KeepEssence">
+  <meta property="og:description" content="应用、浏览器扩展和快捷方式：哪一种今天能装，怎么装，装好从哪里打开。内测中，只对受邀邮箱开放。">
+  <meta property="og:url" content="https://www.keepessence.app/zh/install/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <style>
+    /* The colours, radii and sizes are the spec's design tokens, copied from the landing page's block (which .build/check.py
+       holds to the spec). The rules before the first blank line are the landing page's own, copied from it by make_install.py. */
+    /* tokens:start */
+    :root {
+      --ke-black: #0B0B0B;
+      --ke-white: #FFFFFF;
+      --ke-paper: #F5F5F3;
+      --ke-gold: #C5A229;
+      --ke-gold-ink: #795600;
+
+      --ke-bg: #F9F6F4;
+      --ke-card: #FFFDFC;
+      --ke-quiet: #EEECEC;
+      --ke-line: #D7D1CF;
+      --ke-text: #252321;
+      --ke-text-2: #45403D;
+      --ke-text-3: #605B59;
+      --ke-danger: #B3261E;
+      --ke-on-solid: #FFFFFF;
+      --ke-solid: #343231;
+
+      --ke-radius-mark: 0;
+      --ke-radius-tag: 8px;
+      --ke-radius: 14px;
+      --ke-radius-card: 20px;
+      --ke-radius-sheet: 28px;
+      --ke-radius-control: 999px;
+      --ke-control-height: 44px;
+
+      --ke-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      --ke-size-display: 32px;
+      --ke-size-title: 26px;
+      --ke-size-subtitle: 20px;
+      --ke-size-item: 17px;
+      --ke-size-body: 15px;
+      --ke-size-secondary: 13px;
+      --ke-size-caption: 12px;
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --ke-size-body: 16px;
+        --ke-size-secondary: 14px;
+        --ke-size-caption: 13px;
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --ke-gold-ink: #F2D27D;
+        --ke-bg: #191817;
+        --ke-card: #292725;
+        --ke-quiet: #383532;
+        --ke-line: #625C57;
+        --ke-text: #F6F3F0;
+        --ke-text-2: #DDD7D2;
+        --ke-text-3: #BDB5AF;
+        --ke-danger: #F2877B;
+        --ke-on-solid: #252321;
+        --ke-solid: #EFEBE7;
+      }
+    }
+    /* tokens:end */
+
+    * { box-sizing: border-box; }
+    html { color-scheme: light dark; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { margin: 0; background: var(--ke-bg); color: var(--ke-text); font: 400 var(--ke-size-body)/1.75 var(--ke-font); overflow-wrap: anywhere; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    a { color: inherit; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    :focus-visible { outline: 2px solid var(--ke-text); outline-offset: 3px; }
+    .wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: 0 20px; }
+    .notice { background: var(--ke-quiet); color: var(--ke-text-2); text-align: center; font-size: var(--ke-size-secondary); padding: 10px 20px; line-height: 1.5; }
+    .top { padding: 18px 0; }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; letter-spacing: .04em; font-size: var(--ke-size-item); }
+    .brand img { display: block; width: 26px; height: auto; }
+    .lang { text-decoration: none; color: var(--ke-text-2); font-size: var(--ke-size-secondary); min-height: var(--ke-control-height); display: inline-flex; align-items: center; padding: 0 4px; }
+    .lang:hover { color: var(--ke-text); text-decoration: underline; }
+    section { padding: 40px 0; }
+    h1 { font-size: var(--ke-size-display); line-height: 1.3; font-weight: 700; }
+    h1 strong { font-weight: 800; }
+    h2 { font-size: var(--ke-size-title); line-height: 1.4; font-weight: 600; margin-bottom: 14px; }
+    .lead { margin-top: 12px; color: var(--ke-text-2); max-width: 36em; }
+    .foot { padding: 28px 0 48px; color: var(--ke-text-3); font-size: var(--ke-size-secondary); }
+    .foot .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .foot a { text-decoration: none; display: inline-flex; align-items: center; min-height: var(--ke-control-height); }
+    .foot a:hover { text-decoration: underline; }
+    .foot strong { color: var(--ke-text); letter-spacing: .04em; }
+
+    .topnav { display: flex; align-items: center; gap: 8px; }
+    .navlink { text-decoration: none; color: var(--ke-text-2); font-size: var(--ke-size-secondary); min-height: var(--ke-control-height); display: inline-flex; align-items: center; padding: 0 4px; }
+    .navlink:hover { color: var(--ke-text); text-decoration: underline; }
+    .navlink[aria-current="page"] { color: var(--ke-text); font-weight: 600; }
+    .foot-links { display: inline-flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .foot a[aria-current="page"] { color: var(--ke-text); font-weight: 600; }
+
+    .intro { padding: 40px 0 8px; }
+    .intro .lead { max-width: 36em; }
+    .try { margin-top: 20px; padding: 14px 16px; max-width: 36em; background: var(--ke-card); border-radius: var(--ke-radius); color: var(--ke-text-2); }
+    .group { padding: 32px 0 8px; }
+    .group:last-of-type { padding-bottom: 56px; }
+    .item { margin-top: 16px; padding: 20px; background: var(--ke-card); border-radius: var(--ke-radius-card); }
+    .item h3 { font-size: var(--ke-size-item); line-height: 1.5; font-weight: 600; }
+    .facts { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 2px 20px; font-size: var(--ke-size-secondary); line-height: 1.6; }
+    .facts div { display: flex; gap: 6px; }
+    .facts dt { color: var(--ke-text-3); flex: none; white-space: nowrap; }
+    .facts dd { margin: 0; color: var(--ke-text-2); }
+    .facts .st dd { color: var(--ke-text); font-weight: 600; }
+    .item p { margin-top: 10px; color: var(--ke-text-2); max-width: 40em; }
+    .item p strong { color: var(--ke-text); font-weight: 600; margin-right: .4em; }
+    .item p a { text-underline-offset: 2px; }
+
+    @media (max-width: 640px) {
+      .intro { padding: 32px 0 8px; }
+      .item { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="notice" role="note">内测中，只对受邀邮箱开放</div>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/zh/" aria-label="精华">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../../assets/keepessence-mark-small-white.svg">
+          <img src="../../assets/keepessence-mark-small-black.svg" width="26" height="23" alt="">
+        </picture>
+        <span>精华</span>
+      </a>
+      <nav class="topnav" aria-label="站点导航">
+        <a class="navlink" href="/zh/install/" aria-current="page">安装</a>
+        <a class="lang" href="/install/" hreflang="en" lang="en">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="wrap">
+        <h1>安装方式</h1>
+        <p class="lead">精华 KeepEssence 现在是内测，用受邀邮箱和验证码登录。下面写清每种方式今天能不能用。还没收到邀请的，可以<a href="/zh/#join">申请内测</a>。</p>
+        <p class="try">现在就试：打开 <a href="https://keepessence.app" rel="noopener">keepessence.app</a>，点「今天」底部「从剪贴板存入」旁的铅笔，把链接或文字贴进去，按「存入」。电脑和手机都一样。</p>
+      </div>
+    </section>
+
+    <section class="group" id="apps" aria-labelledby="h-apps">
+      <div class="wrap">
+        <h2 id="h-apps">应用</h2>
+        <article class="item" id="web">
+          <h3>网页应用</h3>
+          <dl class="facts">
+            <div class="f-platform"><dt>平台</dt><dd>电脑和手机浏览器</dd></div>
+            <div class="f-scope"><dt>开放范围</dt><dd>受邀内测</dd></div>
+            <div class="f-status st"><dt>状态</dt><dd>可用</dd></div>
+          </dl>
+          <p>打开 <a href="https://keepessence.app" rel="noopener">keepessence.app</a>，用受邀邮箱收验证码登录。之后从浏览器打开同一个地址。</p>
+        </article>
+        <article class="item" id="android">
+          <h3>安卓：装成应用</h3>
+          <dl class="facts">
+            <div class="f-platform"><dt>平台</dt><dd>安卓 · Chrome</dd></div>
+            <div class="f-scope"><dt>开放范围</dt><dd>受邀内测</dd></div>
+            <div class="f-status st"><dt>状态</dt><dd>可用；已知限制（附替代步骤）</dd></div>
+          </dl>
+          <p>用 Chrome 打开 keepessence.app，在浏览器菜单里选「安装应用」。装好后从主屏幕或应用列表打开。装好后，系统分享菜单里会出现 KeepEssence。</p>
+          <p><strong>已知情况</strong>在 Galaxy S23 上，从 Chrome 里的网页分享一张 PNG 图片给 KeepEssence，页面提示已存入；但重新打开的那一条只有链接，无法从这一条打开图片。</p>
+          <p><strong>替代步骤</strong>在同一台手机上，这两种做法测试中能存入图片，重新打开能看到：从 Samsung Gallery（三星自带的相册应用）分享给 KeepEssence；或在 Chrome 中长按并复制图片，再在 KeepEssence「今天」底部点「从剪贴板存入」。其他相册应用、其他浏览器、其他图片格式和其他机型，还没有验证。</p>
+        </article>
+        <article class="item" id="iphone-safari">
+          <h3>iPhone：Safari</h3>
+          <dl class="facts">
+            <div class="f-platform"><dt>平台</dt><dd>iPhone · Safari</dd></div>
+            <div class="f-scope"><dt>开放范围</dt><dd>受邀内测</dd></div>
+            <div class="f-status st"><dt>状态</dt><dd>可用</dd></div>
+          </dl>
+          <p>用 Safari 打开 keepessence.app，用「今天」底部的按钮存入。</p>
+        </article>
+        <article class="item" id="iphone-home">
+          <h3>iPhone：加到主屏幕</h3>
+          <dl class="facts">
+            <div class="f-platform"><dt>平台</dt><dd>iPhone · Safari</dd></div>
+            <div class="f-scope"><dt>开放范围</dt><dd>受邀内测</dd></div>
+            <div class="f-status st"><dt>状态</dt><dd>尚未验证</dd></div>
+          </dl>
+          <p>用 Safari 加到主屏幕这一步还没测过。暂时请直接在 Safari 里用。</p>
+        </article>
+        <article class="item" id="iphone-app">
+          <h3>iPhone App（含分享菜单）</h3>
+          <dl class="facts">
+            <div class="f-platform"><dt>平台</dt><dd>iPhone</dd></div>
+            <div class="f-status st"><dt>状态</dt><dd>暂无公开下载</dd></div>
+          </dl>
+          <p>iPhone App 暂不开放安装：测试版（TestFlight）目前暂缓发放。只在装了测试版的团队设备上，从 Safari 分享存入走通过。</p>
+        </article>
+        <article class="item" id="mac-menubar">
+          <h3>Mac 菜单栏应用</h3>
+          <dl class="facts">
+            <div class="f-platform"><dt>平台</dt><dd>macOS</dd></div>
+            <div class="f-status st"><dt>状态</dt><dd>列入计划，暂无已确认的安装方式或开放日期</dd></div>
+          </dl>
+        </article>
+        <article class="item" id="android-native">
+          <h3>安卓原生 App</h3>
+          <dl class="facts">
+            <div class="f-platform"><dt>平台</dt><dd>安卓</dd></div>
+            <div class="f-status st"><dt>状态</dt><dd>暂无</dd></div>
+          </dl>
+          <p>暂无安卓原生 App。请<a href="#android">把网页装成应用</a>。</p>
+        </article>
+        <article class="item" id="eink">
+          <h3>墨水屏</h3>
+          <dl class="facts">
+            <div class="f-platform"><dt>平台</dt><dd>墨水屏设备</dd></div>
+            <div class="f-status st"><dt>状态</dt><dd>暂无；尚未验证</dd></div>
+          </dl>
+          <p>暂无专门的墨水屏版本。在墨水屏设备的浏览器里打开网页还没测过。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="group" id="extensions" aria-labelledby="h-extensions">
+      <div class="wrap">
+        <h2 id="h-extensions">扩展</h2>
+        <article class="item" id="extension">
+          <h3>浏览器扩展</h3>
+          <dl class="facts">
+            <div class="f-platform"><dt>平台</dt><dd>电脑上 Chromium 内核的浏览器</dd></div>
+            <div class="f-scope"><dt>开放范围</dt><dd>受邀内测</dd></div>
+            <div class="f-status st"><dt>状态</dt><dd>已发布，可下载；已知限制（附替代步骤）</dd></div>
+          </dl>
+          <p><strong>渠道</strong>GitHub 发布页 <a href="https://github.com/KeepEssenceApp/extension/releases/tag/v1.2.2" rel="noopener">v1.2.2</a> 的 <a href="https://github.com/KeepEssenceApp/extension/releases/download/v1.2.2/keepessence-extension.zip" rel="noopener">keepessence-extension.zip</a>。还没上架任何商店。</p>
+          <p><strong>步骤</strong>下载 ZIP 并解压，在浏览器扩展页打开开发者模式，加载解压后的文件夹。然后在 KeepEssence「助手设置 › 设备」里，用扩展显示的短码允许它。</p>
+          <p><strong>从哪里打开</strong>浏览器工具栏上的扩展按钮，点一下就存入当前网页。</p>
+          <p><strong>已知情况</strong>测试中，工具栏按钮存入在 Chromium 内核的浏览器里走通过。Edge、Brave 只在本机自动化测试里走通，还没连接线上服务。能在 Google Chrome 安装并打开设置；在 Chrome 上存入尚未验证。快捷键和右键菜单还没人实际按过。装好后扩展页显示 1.0.0，这是 v1.2.2 这个包的已知情况，不是装错了。</p>
+        </article>
+        <article class="item" id="zen">
+          <h3>Zen（以及 Firefox）</h3>
+          <dl class="facts">
+            <div class="f-platform"><dt>平台</dt><dd>Zen、Firefox</dd></div>
+            <div class="f-status st"><dt>状态</dt><dd>暂无；已知限制（附替代步骤）</dd></div>
+          </dl>
+          <p>暂无可用于 Zen 或 Firefox 的扩展，这一轮不支持。网页可以用：打开 <a href="https://keepessence.app" rel="noopener">keepessence.app</a> 存入。</p>
+          <p><strong>已知情况</strong>在 Zen 里点「从剪贴板存入」后，浏览器可能会弹出粘贴确认，并一直等你回应。</p>
+          <p><strong>替代步骤</strong>不用刷新，直接点大按钮旁的铅笔，把内容粘贴进框里，按「存入」。以前遇到过卡在「正在存入…」的，刷新一次页面换上新版本就行，之后每次存入都不用再刷新。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="group" id="shortcuts" aria-labelledby="h-shortcuts">
+      <div class="wrap">
+        <h2 id="h-shortcuts">快捷方式</h2>
+        <article class="item" id="shortcuts-iphone">
+          <h3>iPhone 快捷指令（存入、截屏存入，共两条）</h3>
+          <dl class="facts">
+            <div class="f-platform"><dt>平台</dt><dd>iPhone</dd></div>
+            <div class="f-status st"><dt>状态</dt><dd>列入计划，暂无已确认的安装方式或开放日期</dd></div>
+          </dl>
+          <p>现在在 iPhone 上请用 <a href="#iphone-safari">Safari 打开 keepessence.app</a>。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span><strong>精华</strong> · 存得下很多，只留精华</span>
+      <span class="foot-links">
+        <a href="/zh/install/" aria-current="page">安装</a>
+        <a href="/zh/#join">申请内测</a>
+        <a href="/install/" hreflang="en" lang="en">EN</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

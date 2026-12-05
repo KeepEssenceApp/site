@@ -13,7 +13,8 @@ What it checks, and why:
   6b. form       the English form offers every value the Worker accepts (so nobody who could sign up before cannot now),
                  the Chinese form only values the Worker accepts; the two forms differ in the three English-only sources
                  and nowhere else; the English headline phrase is not `nowrap` (it overflowed a 360px screen)
-  7. links       every in-page link has its target; every file the pages name exists
+  7. links       every in-page link has its target; every file the pages name exists; a link to the install page
+                 goes to the one in the page's own language
   8. llms.txt    the text for assistants (/llms.txt) makes none of the claims the pages must not make, and the share
                  image: no draft is served or named by a page. With --release it also fails while the share image
                  is still the old one (it has the old tagline in the picture): run it that way before publishing.
@@ -106,6 +107,8 @@ NOT_CLAIMED = [
     (r"永久|到期|permanent|expire", "a retention promise (not decided)"), (r"五个入口|5 种|five ways|five entry", "the old five ways to save"),
     (r"分享菜单|share sheet|装成应用", "a phone share entry (not verified on devices)"),
     (r"App 随|app comes with", "the phone app coming with the beta"), (r"付费|收费(?!.*内测)|paid|price", "pricing"),
+    # the install steps are public, on the install pages; the old line said they come with the invitation
+    (r"随邀请|[Ww]ith (?:your|the|an) invitation", "install steps that come with the invitation (they are on the install page)"),
 ]
 
 # Chrome, Edge and Brave. Saving from the extension's toolbar button was tested in Chromium. What is known about these three is said in
@@ -322,6 +325,10 @@ for k, page in text.items():
     for ref in set(re.findall(r'(?:src|href|srcset)="((?:\.\./)?assets/[^"]+)"', page)):
         if not os.path.exists(os.path.normpath(os.path.join(base, ref))):
             fail("links", f"{PAGES[k]}: {ref} does not exist")
+    # a link to the install page goes to the page in this page's own language
+    other = {"zh": "/install/", "en": "/zh/install/"}[k]
+    if re.search(r'href="(?:https://www\.keepessence\.app)?%s"' % re.escape(other), page):
+        fail("links", f"{PAGES[k]}: links {other}, the install page in the other language")
 
 # ---------------------------------------------------------------- 8. llms.txt and the share image
 llms = open("llms.txt", encoding="utf-8").read()

@@ -160,6 +160,10 @@
     .brand img { display: block; width: 26px; height: auto; }
     .lang { text-decoration: none; color: var(--ke-text-2); font-size: var(--ke-size-secondary); min-height: var(--ke-control-height); display: inline-flex; align-items: center; padding: 0 4px; }
     .lang:hover { color: var(--ke-text); text-decoration: underline; }
+    .topnav { display: flex; align-items: center; gap: 8px; }
+    .navlink { text-decoration: none; color: var(--ke-text-2); font-size: var(--ke-size-secondary); min-height: var(--ke-control-height); display: inline-flex; align-items: center; padding: 0 4px; }
+    .navlink:hover { color: var(--ke-text); text-decoration: underline; }
+    .foot-links { display: inline-flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 
     section { padding: 40px 0; }
     .hero { padding: 56px 0 40px; }
@@ -278,7 +282,10 @@
         </picture>
         <span>精华</span>
       </a>
-      <a class="lang" href="/" hreflang="en" lang="en">EN</a>
+      <nav class="topnav" aria-label="站点导航">
+        <a class="navlink" href="/zh/install/">安装</a>
+        <a class="lang" href="/" hreflang="en" lang="en">EN</a>
+      </nav>
     </div>
   </header>
 
@@ -381,7 +388,7 @@
             <h3>可以</h3>
             <ul>
               <li>网页：电脑和手机的浏览器都能打开</li>
-              <li>浏览器扩展：Chromium 内核的浏览器，需手动安装，还没上架商店，安装步骤随邀请发</li>
+              <li>浏览器扩展：Chromium 内核的浏览器，需手动安装，还没上架商店，安装步骤见<a href="/zh/install/">安装方式</a>；登录仍需受邀邮箱</li>
               <li>内置助手出解读和每日摘要</li>
               <li>笔记</li>
               <li>用 MCP 接入你自己的助手</li>
@@ -493,7 +500,10 @@
   <footer class="foot">
     <div class="wrap">
       <span><strong>精华</strong> · 存得下很多，只留精华</span>
-      <a href="/" hreflang="en" lang="en">EN</a>
+      <span class="foot-links">
+        <a href="/zh/install/">安装</a>
+        <a href="/" hreflang="en" lang="en">EN</a>
+      </span>
     </div>
   </footer>
 

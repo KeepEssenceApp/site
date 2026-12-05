@@ -7,11 +7,14 @@ Source of the KeepEssence website: static pages, plus one small Worker that stor
 |---|---|
 | `index.html` | 英文首页 |
 | `zh/index.html` | 中文首页 |
+| `install.json` | **安装方式清单，全站和应用里只有这一份**：应用、扩展、快捷方式各条的平台、开放范围、状态、步骤。不随站点发布（`.assetsignore`） |
+| `install/index.html`、`zh/install/index.html` | 英文、中文安装页，由 `.build/make_install.py` 从 `install.json` 生成，不要手改。应用里的「开始用」链到这里，不另存一份 |
 | `assets/` | 图标、标志、分享图 |
 | `llms.txt`、`robots.txt`、`sitemap.xml` | 给搜索引擎和 AI 的说明。`llms.txt` 的文字由 Marketing 写（marketing 仓库 `content/site-refresh-2026-11-27/llms.txt`），这里整份照用 |
 | `worker.js` | 接收内测报名（`POST /api/v1/waitlist`），存进 D1 数据库。不发邮件 |
 | `migrations/` | 报名数据库的表结构 |
 | `.build/make_en.py` | 从中文页生成英文页的脚本 |
+| `.build/make_install.py` | 从 `install.json` 生成两个安装页；`--check` 查手改、清单规则和入口；`--online` 再去取每条公开链接 |
 | `.build/check.py` | 两个页面的检查：配色是不是 spec 的 token、用词、金色、示例角标、中英结构一致、链接；`llms.txt` 不带旧说法；分享图 |
 | `.build/og-draft/` | 分享图的**草稿**，不是线上资源：不在 `assets/`，页面不引用，`.assetsignore` 不让它发布。见里面的 README |
 
@@ -45,6 +48,25 @@ python3 .build/check.py        # 要有 ../spec 这个仓库在旁边，或者�
 - **分享图**：草稿（文件名带 DRAFT）不在发布的目录里、页面不引用；`python3 .build/check.py --release` 在分享图还是旧的那张（图里有旧标语）时报错，发布前要这样跑一次。
 
 页面上关于产品能做什么的话，只写 `marketing` 的 `IMPLEMENTATION-FACTS.md` 和验收记录里验过的。
+
+## 安装页怎么改
+
+安装方式只在 `install.json` 里写一份：改它，不改 `install/` 和 `zh/install/` 下的页面。改完运行：
+
+```
+python3 .build/make_install.py            # 重新生成两个页面
+python3 .build/make_install.py --check    # 查有没有被手改、清单的规则、各处入口
+python3 .build/make_install.py --online   # 发布前：取每条公开链接；扩展的下载必须是 install.json 里写的那个 ZIP
+```
+
+- 状态存「键」（`words.status`），句子由用词表生成，中英文就不会说得不一样。不写日期。
+- 「已知限制」有两个键：有替代步骤的用 `limit`，没有的用 `limit_no_workaround`，后者必须带一段「已知情况」。
+- 安卓「装成应用」那条只写手机上看到的：装好后系统分享菜单里会出现 KeepEssence。唯一试过的一次分享（Galaxy S23，从 Chrome 里的网页分享一张 PNG），重新打开的那一条只有链接，无法从这一条打开图片；图片有没有另外存成一条，还在核实。这些写在「已知情况」里。不写「选它就能存入」「每个应用」，`--check` 会拦。要放宽，先要有真机记录写明来源应用、分享的内容，以及重新打开后读回了什么。
+- `public: false` 的条目留在清单里，不上页面（Apple Silicon 上的 iPhone 兼容测试构建就是这样）。要公开，把这个字段改成 `true` 再生成。
+- 只放公开的链接：本站、应用、扩展仓库的 GitHub 发布页。不放内部单号和内部仓库的链接。
+- 扩展的下载写死到 `releases/download/<版本>/…`，不指 `releases/latest`。发了新版以后先用 `--online` 核对，再改 `artifact` 和文字。
+- 样式取自中文首页（连同 token 块）：首页样式变了，`--check` 会说安装页过期，重新生成即可。
+- 英文页里品牌写「Keep Essence」；指应用里或系统分享菜单里看得到的名字时写「KeepEssence」。
 
 ## 内测报名
 
