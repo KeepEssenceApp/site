@@ -19,6 +19,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 import urllib.request
 import zipfile
 from typing import NoReturn
@@ -43,8 +44,12 @@ LINK_OK = [
     re.compile(r"^#[a-z][a-z0-9-]*$"),
     re.compile(r"^/(?:zh/)?(?:#join)?$"),
     re.compile(r"^https://keepessence\.app/?$"),
+    # the signed iPhone shortcut files this site serves itself (ios/), percent-encoded
+    re.compile(r"^/ios/[A-Za-z0-9%.-]+\.shortcut$"),
     re.compile(r"^https://github\.com/KeepEssenceApp/extension/releases/(?:tag|download)/v[0-9]+\.[0-9]+\.[0-9]+(?:/keepessence-extension\.zip)?$"),
 ]
+# What a phone asks to learn which shortcut revision is current (made by this script from install.json, served).
+LATEST = "ios/latest.json"
 DATE = re.compile(r"\d{4}\s*[-/.年]\s*\d{1,2}\s*[-/.月]|\d{1,2}\s*月\s*\d{1,2}\s*日|20\d\d\b|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2}\b", re.I)
 LINK_MD = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 # The sentences about Chrome that were approved, one per language. "Google Chrome" and "Edge"/"Brave" are named only in the
@@ -176,6 +181,28 @@ def validate(data):
                 joined = " ".join(p["text"][lg] for p in it["parts"])
                 if a["checked_release"] not in joined or a["manifest_version"] not in joined:
                     bad.append(f"{w}: the {lg} text must name the checked release ({a['checked_release']}) and the version the package shows ({a['manifest_version']})")
+        if "shortcut" in it:
+            sc = it["shortcut"]
+            hrefs = [h for p in it["parts"] for lg in ("zh", "en") for _t, h in LINK_MD.findall(p["text"][lg])]
+            for f in sc["files"]:
+                if f["href"] != "/" + urllib.parse.quote(f["path"]):
+                    bad.append(f"{w}: {f['href']} is not the address of {f['path']}")
+                if hrefs.count(f["href"]) != 2:
+                    bad.append(f"{w}: each language must link {f['path']} once")
+                if not os.path.exists(f["path"]):
+                    bad.append(f"{w}: {f['path']} is not in the site")
+                    continue
+                body = open(f["path"], "rb").read()
+                if not body.startswith(b"AEA1"):
+                    bad.append(f"{w}: {f['path']} is not a signed shortcut (it does not start with AEA1)")
+                if len(body) != f["bytes"] or hashlib.sha256(body).hexdigest() != f["sha256"]:
+                    bad.append(f"{w}: {f['path']} is not the file install.json records ({f['bytes']} bytes, sha256 {f['sha256'][:12]}…)")
+            for lg in ("zh", "en"):
+                joined = " ".join(p["text"][lg] for p in it["parts"])
+                if joined.count(sc["revision"]) < 3:
+                    bad.append(f"{w}: the {lg} text must name the revision ({sc['revision']}) on both links and in the update part")
+            if "update" not in labels:
+                bad.append(f"{w}: a shortcut that can be downloaded says how it is updated (a part labelled update)")
     forb = forbidden_words()
     for where, lg, s in texts_of(data):
         if DATE.search(s):
@@ -440,6 +467,26 @@ def build():
     return data, {lg: page_html(lg, data, landing[lg], css) for lg in ("zh", "en")}
 
 
+def latest_json(data):
+    """ios/latest.json: the current revision of each shortcut file and where to get it. A shortcut reads it to say
+    that a newer one is out; a phone that cannot read it goes on saving."""
+    out = {"format": 1, "shortcuts": []}
+    for g in data["groups"]:
+        for it in g["items"]:
+            sc = it.get("shortcut")
+            if not sc or it.get("public", True) is False:
+                continue
+            for f in sc["files"]:
+                out["shortcuts"].append({
+                    "name": os.path.basename(f["path"])[: -len(".shortcut")],
+                    "latest": sc["revision"],
+                    "file": "https://www.keepessence.app" + f["href"],
+                    "sha256": f["sha256"],
+                    "install": {lg: f"{URL[lg]}#{it['id']}" for lg in ("zh", "en")},
+                })
+    return json.dumps(out, ensure_ascii=False, indent=2) + "\n"
+
+
 # ---------------------------------------------------------------- --check
 def skeleton(page):
     body = page[page.index("<body"):]
@@ -487,6 +534,8 @@ def check_pages(data, pages):
             bad.append(f"{p} does not exist: run python3 .build/make_install.py")
         elif read(p) != pages[lg]:
             bad.append(f"{p} is not what .build/make_install.py makes from {DATA} and the landing page: run python3 .build/make_install.py")
+    if not os.path.exists(LATEST) or read(LATEST) != latest_json(data):
+        bad.append(f"{LATEST} is not what .build/make_install.py makes from {DATA}: run python3 .build/make_install.py")
     if skeleton(pages["zh"]) != skeleton(pages["en"]):
         bad.append("the two pages differ in structure")
     # how that one share ended: on neither page as it is on disk (what a reader gets: tags out, spaces folded)
@@ -515,7 +564,7 @@ def check_pages(data, pages):
                 bad.append(f"{PAGES[lg]}: {ref} does not exist")
         for m in re.finditer(r'<(?:a|link)\b[^>]*\bhref="(/[^"#]*)', page):
             target = m.group(1)
-            f = target.lstrip("/") + ("index.html" if target.endswith("/") else "")
+            f = urllib.parse.unquote(target).lstrip("/") + ("index.html" if target.endswith("/") else "")
             if target not in ("/",) and not os.path.exists(f or "index.html") and not target.startswith("/assets"):
                 bad.append(f"{PAGES[lg]}: {target} is not a page of this site")
     return bad
@@ -544,6 +593,18 @@ def online(data):
                     bad.append(f"{href}: answered {status}")
     for g in data["groups"]:
         for it in g["items"]:
+            for f in (it.get("shortcut") or {}).get("files", []):
+                url = "https://www.keepessence.app" + f["href"]
+                try:
+                    status, ctype, body = fetch(url)
+                except Exception as e:  # noqa: BLE001
+                    bad.append(f"{url}: {e}")
+                    continue
+                print(f"  download {url}: {status}, {len(body)} bytes, {ctype.split(';')[0]}")
+                if hashlib.sha256(body).hexdigest() != f["sha256"]:
+                    bad.append(f"{url}: not the file install.json records (a page of text instead of the shortcut?)")
+                if ctype.split(";")[0].strip().startswith("text/"):
+                    bad.append(f"{url}: answered as {ctype}; an iPhone shows that as text instead of importing it")
             a = it.get("artifact")
             if not a:
                 continue
@@ -586,7 +647,9 @@ def main():
     for lg, p in PAGES.items():
         os.makedirs(os.path.dirname(p), exist_ok=True)
         open(p, "w", encoding="utf-8").write(pages[lg])
-    print(f"written: {', '.join(PAGES.values())}")
+    os.makedirs(os.path.dirname(LATEST), exist_ok=True)
+    open(LATEST, "w", encoding="utf-8").write(latest_json(data))
+    print(f"written: {', '.join(PAGES.values())}, {LATEST}")
 
 
 if __name__ == "__main__":

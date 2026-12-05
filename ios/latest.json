@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "shortcuts": [
+    {
+      "name": "存入 KeepEssence",
+      "latest": "r7.4",
+      "file": "https://www.keepessence.app/ios/%E5%AD%98%E5%85%A5%20KeepEssence.shortcut",
+      "sha256": "8a342ef1f18f46faa58c4965b751762b35bac48d0d31d696e89e2353abd7bb3e",
+      "install": {
+        "zh": "https://www.keepessence.app/zh/install/#shortcuts-iphone",
+        "en": "https://www.keepessence.app/install/#shortcuts-iphone"
+      }
+    },
+    {
+      "name": "存入 KeepEssence 调试",
+      "latest": "r7.4",
+      "file": "https://www.keepessence.app/ios/%E5%AD%98%E5%85%A5%20KeepEssence%20%E8%B0%83%E8%AF%95.shortcut",
+      "sha256": "9755b789358867ebfd92b3a3da0a36b23c98517394976ff32baef7af59cead24",
+      "install": {
+        "zh": "https://www.keepessence.app/zh/install/#shortcuts-iphone",
+        "en": "https://www.keepessence.app/install/#shortcuts-iphone"
+      }
+    }
+  ]
+}
