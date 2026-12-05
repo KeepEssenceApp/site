@@ -9,6 +9,7 @@ Source of the KeepEssence website: static pages, plus one small Worker that stor
 | `zh/index.html` | 中文首页 |
 | `install.json` | **安装方式清单，全站和应用里只有这一份**：应用、扩展、快捷方式各条的平台、开放范围、状态、步骤。不随站点发布（`.assetsignore`） |
 | `install/index.html`、`zh/install/index.html` | 英文、中文安装页，由 `.build/make_install.py` 从 `install.json` 生成，不要手改。应用里的「开始用」链到这里，不另存一份 |
+| `ios/` | 两份签名的 iPhone 快捷指令（正式版、调试版），从 web 仓 `ios/build.py` 的产物原样拷来；版本、字节数、SHA-256 记在 `install.json` 这一条的 `shortcut` 里，`--check` 逐个比对。`ios/latest.json` 由 `.build/make_install.py` 生成，写着现在是哪一版、去哪里装，给快捷指令查新版本用，不要手改 |
 | `assets/` | 图标、标志、分享图 |
 | `llms.txt`、`robots.txt`、`sitemap.xml` | 给搜索引擎和 AI 的说明。`llms.txt` 的文字由 Marketing 写（marketing 仓库 `content/site-refresh-2026-11-27/llms.txt`），这里整份照用 |
 | `worker.js` | 接收内测报名（`POST /api/v1/waitlist`），存进 D1 数据库。不发邮件 |
@@ -54,9 +55,9 @@ python3 .build/check.py        # 要有 ../spec 这个仓库在旁边，或者�
 安装方式只在 `install.json` 里写一份：改它，不改 `install/` 和 `zh/install/` 下的页面。改完运行：
 
 ```
-python3 .build/make_install.py            # 重新生成两个页面
+python3 .build/make_install.py            # 重新生成两个页面和 ios/latest.json
 python3 .build/make_install.py --check    # 查有没有被手改、清单的规则、各处入口
-python3 .build/make_install.py --online   # 发布前：取每条公开链接；扩展的下载必须是 install.json 里写的那个 ZIP
+python3 .build/make_install.py --online   # 发布前：取每条公开链接；扩展的下载必须是 install.json 里写的那个 ZIP；发布后：两份快捷指令从线上取回来必须是记下的那两份，且不是按文本应答
 ```
 
 - 状态存「键」（`words.status`），句子由用词表生成，中英文就不会说得不一样。不写日期。

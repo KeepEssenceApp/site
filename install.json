@@ -29,7 +29,8 @@
       "steps": { "zh": "步骤", "en": "Steps" },
       "open": { "zh": "从哪里打开", "en": "Where to open it" },
       "known": { "zh": "已知情况", "en": "Known" },
-      "workaround": { "zh": "替代步骤", "en": "Workaround" }
+      "workaround": { "zh": "替代步骤", "en": "Workaround" },
+      "update": { "zh": "更新", "en": "Updating" }
     }
   },
 
@@ -287,15 +288,52 @@
       "items": [
         {
           "id": "shortcuts-iphone",
-          "name": { "zh": "iPhone 快捷指令（存入、截屏存入，共两条）", "en": "iPhone Shortcuts (save, and save a screenshot; two in all)" },
+          "name": { "zh": "iPhone 快捷指令：存入 KeepEssence", "en": "iPhone Shortcut: Save to KeepEssence" },
           "platform": { "zh": "iPhone", "en": "iPhone" },
-          "scope": null,
-          "status": ["planned"],
+          "scope": "invited",
+          "status": ["download", "untested"],
+          "shortcut": {
+            "revision": "r7.4",
+            "built_from": "KeepEssenceApp/web c88a31b (ios/build.py)",
+            "files": [
+              { "path": "ios/存入 KeepEssence.shortcut", "href": "/ios/%E5%AD%98%E5%85%A5%20KeepEssence.shortcut", "bytes": 76751, "sha256": "8a342ef1f18f46faa58c4965b751762b35bac48d0d31d696e89e2353abd7bb3e" },
+              { "path": "ios/存入 KeepEssence 调试.shortcut", "href": "/ios/%E5%AD%98%E5%85%A5%20KeepEssence%20%E8%B0%83%E8%AF%95.shortcut", "bytes": 81799, "sha256": "9755b789358867ebfd92b3a3da0a36b23c98517394976ff32baef7af59cead24" }
+            ]
+          },
           "parts": [
             {
+              "label": "where",
               "text": {
-                "zh": "现在在 iPhone 上请用 [Safari 打开 keepessence.app](#iphone-safari)。",
-                "en": "On iPhone for now, [open keepessence.app in Safari](#iphone-safari)."
+                "zh": "在 iPhone 上用 Safari 打开本页，点 [存入 KeepEssence（r7.4）](/ios/%E5%AD%98%E5%85%A5%20KeepEssence.shortcut) 下载。要看每一步的结果时，用 [调试版（r7.4）](/ios/%E5%AD%98%E5%85%A5%20KeepEssence%20%E8%B0%83%E8%AF%95.shortcut)，两条可以同时装。",
+                "en": "Open this page in Safari on your iPhone and tap [Save to KeepEssence (r7.4)](/ios/%E5%AD%98%E5%85%A5%20KeepEssence.shortcut) to download it. To see the result of each step, use the [debug build (r7.4)](/ios/%E5%AD%98%E5%85%A5%20KeepEssence%20%E8%B0%83%E8%AF%95.shortcut); both can be installed side by side."
+              }
+            },
+            {
+              "label": "steps",
+              "text": {
+                "zh": "下载后在 Safari 的下载列表里点这个文件，再在「快捷指令」里点「添加快捷指令」。第一次运行时它会打开 keepessence.app 的授权页：用受邀邮箱登录，点「允许」。页面没有自己回到「快捷指令」时，再运行一次这条指令。之后存入不再打开浏览器。",
+                "en": "After the download, tap the file in Safari's downloads list, then tap Add Shortcut in Shortcuts. The first run opens the approval page on keepessence.app: sign in with your invited email and tap Allow. If the page does not go back to Shortcuts by itself, run the shortcut once more. Later saves do not open the browser."
+              }
+            },
+            {
+              "label": "open",
+              "text": {
+                "zh": "在 Safari 的分享菜单里选「存入 KeepEssence」。",
+                "en": "Choose “存入 KeepEssence” in Safari's Share menu."
+              }
+            },
+            {
+              "label": "known",
+              "text": {
+                "zh": "在真机上导入、授权后回到「快捷指令」、轻点背面运行，都还没有验证记录。",
+                "en": "Importing on a real iPhone, going back to Shortcuts after approval, and running it with Back Tap have no verification record yet."
+              }
+            },
+            {
+              "label": "update",
+              "text": {
+                "zh": "新版本发布在本页，链接上写着版本号，现在是 r7.4。下载后再添加一次，iPhone 问是否替换原来那条时选替换；不用重新授权。以前装过旧版、这次 iPhone 没有问是否替换的，分享菜单里会有两条。名字后面多出一截的那条是旧的：在「快捷指令」里长按它，选「删除」。",
+                "en": "New versions are published on this page, and the link names the version; it is r7.4 now. Download it and add it again, and choose Replace when the iPhone asks about the existing one. You do not need to approve it again. If you installed an older version before and the iPhone did not ask about replacing it this time, the Share menu shows two. The one with something extra after its name is the old one: in Shortcuts, touch and hold it and choose Delete."
               }
             }
           ]
